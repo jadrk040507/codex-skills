@@ -14,9 +14,9 @@
 - A fresh, ephemeral, read-only Codex turn independently reported all 14 new skills in its startup catalog and `grammarly-pro`, `using-superpowers`, and `executing-plans` absent. This was startup discovery, not an inference from disk files.
 - The original PDF annotation instructions and annotation project registry were preserved. Both existing services (`pdf-annotations-f05e13df3fe1.service`, `pdf-annotations-66dd29e9efab.service`) were active and enabled. No mapping, annotation block, unrelated project or independent runtime was modified.
 
-## Blocked: permanent GitHub repository deletion
+## Verified: permanent GitHub repository deletion
 
-Authenticated `gh` access verified identity `jadrk040507` and that `jadrk040507/grammarly-pro-skill` still exists and is private. Automatic approval review rejected the command containing permanent repository deletion as major irreversible destruction, despite the supplied plan. The deletion command did not run, and no workaround was attempted. Local cleanup was separately approved and completed. Further explicit approval is required before another deletion attempt; no deletion success is claimed.
+The initial deletion command was rejected by automatic approval review as irreversible destruction. After the user explicitly confirmed permanent deletion in a subsequent message, `gh repo delete jadrk040507/grammarly-pro-skill --yes` succeeded. Authenticated identity was verified as `jadrk040507`; a subsequent authenticated repository lookup returned HTTP 404. The private skill repository is deleted. Local cleanup was separately completed; Grammarly account content and unrelated writing documents remain preserved.
 
 ## Limits
 
