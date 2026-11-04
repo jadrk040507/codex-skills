@@ -16,15 +16,15 @@ Start with the first skill below. Each later entry is a separate lesson to use w
 
 **Dependencies:** Python 3, Bash, writing-standards, and the project's own statistical tools and data. Subagents are optional, use the current model, and require available authorized delegation. PDF/Obsidian projects keep checked source mappings and the independent annotation sync service.
 
-**First example:** “`$econ-ra tackle brief.md. Use the existing prepared panel, preserve the stated estimand, implement the agreed plan, and verify the exported tables against the model outputs.`”
+**First example:** “`$econ-ra Plan and carry out the agreed comparison in this project. Use the prepared data, preserve the estimand, and verify the exported results.`” A brief is optional: the objective and constraints can be supplied directly in chat.
 
 ## 2. parsepdf — extract a paper with page evidence
 
-Use `$parsepdf process paper.pdf` for long papers, tables, figures, and structured reading material. Input is a local PDF and extraction scope. Outputs include page text, header inventory, structure, tables and page-backed Markdown under `.research-work/parsepdf/`. Requires Poppler; pdfplumber and PyMuPDF enrich extraction. Use paper-to-obsidian for the reading-note/wiki layer and native PDF tools for forms or PDF authoring. For an Obsidian project, maintain the verified mapping and register/verify annotation synchronization.
+Use `$parsepdf process paper.pdf` for long papers, tables, figures, and structured reading material. Input is a local PDF and extraction scope. Outputs include page text, header inventory, structure, tables and page-backed Markdown under `.research-work/parsepdf/`. Requires Poppler; pdfplumber and PyMuPDF enrich extraction. Use native PDF tools for forms or PDF authoring. No wiki is required. If Obsidian notes are explicitly requested, paper-to-obsidian remains complementary; maintain verified mappings and persistent annotation synchronization for those projects.
 
 ## 3. copyedit — review or edit academic prose
 
-Use `$copyedit review writing/main.tex` to produce `notes/review_digest.md`, `$copyedit implement writing/main.tex` to apply prior proposals with judgment, or `$copyedit tighten the opening paragraph in draft.md` for a targeted authorized edit. Inputs are Markdown, LaTeX or plain text, scope and author preferences. Outputs are proposed edits or requested file changes, preserving facts, citations and mathematics. Depends on writing-standards; scripts require Python/Bash. Use document tools for Word formatting. No Grammarly or plagiarism service is invoked.
+Use `$copyedit review manuscript.tex` to produce `notes/review_digest.md`, `$copyedit implement manuscript.tex` to apply prior proposals with judgment, or `$copyedit tighten the opening paragraph in draft.md` for a targeted authorized edit. Inputs are Markdown, LaTeX or plain text, scope and author preferences. Outputs are proposed edits or requested file changes, preserving facts, citations and mathematics. Depends on writing-standards; scripts require Python/Bash. Use document tools for Word formatting. No Grammarly or plagiarism service is invoked.
 
 ## 4. writing-standards — consult shared economics writing guidance
 
@@ -48,7 +48,7 @@ Use `$pangram draft.md` only for a requested Pangram check. Inputs are the selec
 
 ## 9. plumber — inspect a research pipeline
 
-Use `$plumber audit /project` or `$plumber trace output/table.csv`. Inputs are scripts, notebooks, data and build rules. Outputs include a dependency graph, stale/orphan findings and requested build-rule changes. Requires Python/Bash and the applicable analysis tools. Use it for pipeline provenance; econ-ra coordinates the larger research project.
+Use `$plumber audit /project` or `$plumber trace output/table.csv`. Inputs are scripts, notebooks, data and build rules. Outputs include a dependency graph, stale/orphan findings and requested build-rule changes. Requires Python/Bash and the applicable analysis tools. Use it for pipeline provenance; econ-ra coordinates the larger research project. Automatic scanning covers R, Python, Julia, Stata, and supported notebook code; MATLAB needs manual inspection. Modification times indicate possible staleness rather than scientific validity.
 
 ## 10. academic-slide-style — shape a research talk
 
@@ -64,7 +64,7 @@ Use `$slides topic` or `$slides fix deck.pptx`. Inputs are outline, evidence and
 
 ## 13. implement-plan — execute agreed work
 
-Use `$implement-plan path/to/plan.md` or provide a plan directly. Inputs are scope, constraints and checks; outputs are the implementation and verification report. Python/Bash supports optional saved-plan discovery. Use this instead of the retired Superpowers plan executor; retain specialized debugging/tests/review skills as needed.
+Use `$implement-plan path/to/plan.md` or provide a plan directly. Inputs are scope, constraints and checks; outputs are the implementation and verification report. A plan may be supplied directly in chat or as a file; this skill does not require Plan mode. econ-ra can create and execute its own research plan, so a second skill is optional. Python/Bash supports optional saved-plan discovery. Use this instead of the retired Superpowers plan executor; retain specialized debugging/tests/review skills as needed.
 
 ## 14. thermo-nuclear-code-quality-review — strict maintainability audit
 
