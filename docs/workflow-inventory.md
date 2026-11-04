@@ -1,20 +1,22 @@
 # Workflow adoption inventory
 
-## Replaced and disabled after validation
+## Replaced, removed, or scoped after validation
 
 | Existing workflow | Replacement | Reason and scope |
 |---|---|---|
 | Grammarly Pro installed skill, project copy, local source, verification artifacts, lock entry | `copyedit`, with `writing-standards` | Local academic editing with preserved facts, citations, equations, and author voice. Does not provide Grammarly account services or claim plagiarism checks. Automatic Grammarly skill-loading instructions in Thesis are replaced; export/merge baselines and writing documents are preserved. |
 | Superpowers `executing-plans` | `implement-plan` | Execute supplied/saved plans and verify results using the maintained repository. Disable the old skill by name in Codex configuration. |
-| Superpowers `using-superpowers` automatic router | Bounded user-wide repository workflow preference in AGENTS.md | Prevents the retired router from mandating overlapping workflows. Other Superpowers skills remain available for specialized work. |
+| All Superpowers skills | Globally disabled | The full plugin and all installed skill names are disabled; files remain installed. |
+| `econometric-r-workflow` | Completely removed | Follow project-specific R conventions. |
+| `paper-to-obsidian` | Completely removed | `parsepdf` remains the PDF extraction base. Reading documents, mappings and the independent annotation runtime are preserved. |
+| Remotion | Video-project scope only | Shared skill code is stored outside global skill roots and linked into explicitly identified video projects. |
 
 ## Retained complementary capabilities
 
-- `paper-to-obsidian`: builds page-backed reading notes and research connections. Use `parsepdf` for extraction and retain the independent PDF annotation synchronization runtime and services.
-- `econometric-r-workflow`: local R style, economic transformations and econometric conventions complement `econ-ra` orchestration and `plumber` pipeline inspection.
+- Independent PDF annotation synchronization runtime and existing services: retained with source-to-note mappings and manual notes. They do not depend on the removed wiki skill.
 - Native PDF, Word/documents, spreadsheets and presentations skills: artifact creation, conversion, rendering, Office formats, and visual checks remain complementary to extraction, editing and academic style guidance.
-- Remaining Superpowers skills: brainstorming, planning, debugging, tests, worktrees, independent reviews, branch completion, and skill-authoring methods remain available. `thermo-nuclear-code-quality-review` is an explicitly harsh maintainability audit, not a universal replacement for routine code review.
-- Cloudflare, Remotion, Zotero, Google Drive, Notion, Dropbox, Render, Supabase, security, business/data tools, browser and other connected integrations remain available. No equivalent replacement in this catalog justifies disabling them.
+- Repository `thermo-nuclear-code-quality-review`: retained for explicitly harsh maintainability audits. Superpowers is disabled globally at the user’s request.
+- Cloudflare, Zotero, Google Drive, Notion, Dropbox, Render, Supabase, security, business/data tools, browser and other connected integrations remain configured. Remotion is scoped separately to video projects. No other plugin was removed or disconnected.
 
 ## Compatible repository catalog
 

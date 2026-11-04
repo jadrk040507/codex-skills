@@ -20,7 +20,7 @@ For PDF/Obsidian work, maintain a checked `knowledge/07 System/sources.json` map
 
 # Research PDF extraction
 
-Extract page-backed text, tables, figures and equations. Use native PDF tools for PDF authoring/forms and paper-to-obsidian for research-note organization.
+Extract page-backed text, tables, figures and equations. Use native PDF tools for PDF authoring/forms.
 
 ## Commands
 

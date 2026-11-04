@@ -34,4 +34,7 @@ class CatalogTests(unittest.TestCase):
         self.assertNotIn('../../../references/',packet)
         self.assertIn('references/writing_quality_standards.md',packet)
 
-if __name__=='__main__' : unittest.main()
+    def test_parsepdf_does_not_route_to_removed_skill(self):
+        self.assertNotIn('paper-to-obsidian',(ROOT/'parsepdf/SKILL.md').read_text())
+
+if __name__=='__main__'  : unittest.main()

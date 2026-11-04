@@ -6,7 +6,7 @@ Start with the first skill below. Each later entry is a separate lesson to use w
 
 **Purpose:** turn a research brief into an inspectable sequence of questions, tasks, analysis, and checks, with enough state to resume later.
 
-**Choose it for:** a multi-step empirical project, a diagnostic investigation, or a campaign spanning sessions. For one prose paragraph use copyedit; for a simple R script keep the econometric R workflow.
+**Choose it for:** a multi-step empirical project, a diagnostic investigation, or a campaign spanning sessions. For one prose paragraph use copyedit; for a simple R script follow the project’s own conventions.
 
 **Invoke:** `$econ-ra tackle research-brief.md`, `$econ-ra diagnose "my IV is weak"`, or `$econ-ra continue`.
 
@@ -20,7 +20,7 @@ Start with the first skill below. Each later entry is a separate lesson to use w
 
 ## 2. parsepdf — extract a paper with page evidence
 
-Use `$parsepdf process paper.pdf` for long papers, tables, figures, and structured reading material. Input is a local PDF and extraction scope. Outputs include page text, header inventory, structure, tables and page-backed Markdown under `.research-work/parsepdf/`. Requires Poppler; pdfplumber and PyMuPDF enrich extraction. Use native PDF tools for forms or PDF authoring. No wiki is required. If Obsidian notes are explicitly requested, paper-to-obsidian remains complementary; maintain verified mappings and persistent annotation synchronization for those projects.
+Use `$parsepdf process paper.pdf` for long papers, tables, figures, and structured reading material. Input is a local PDF and extraction scope. Outputs include page text, header inventory, structure, tables and page-backed Markdown under `.research-work/parsepdf/`. Requires Poppler; pdfplumber and PyMuPDF enrich extraction. Use native PDF tools for forms or PDF authoring. No wiki is required. For existing PDF/Obsidian projects, preserve verified mappings and persistent annotation synchronization independently of the removed paper-to-obsidian skill.
 
 ## 3. copyedit — review or edit academic prose
 
@@ -64,7 +64,7 @@ Use `$slides topic` or `$slides fix deck.pptx`. Inputs are outline, evidence and
 
 ## 13. implement-plan — execute agreed work
 
-Use `$implement-plan path/to/plan.md` or provide a plan directly. Inputs are scope, constraints and checks; outputs are the implementation and verification report. A plan may be supplied directly in chat or as a file; this skill does not require Plan mode. econ-ra can create and execute its own research plan, so a second skill is optional. Python/Bash supports optional saved-plan discovery. Use this instead of the retired Superpowers plan executor; retain specialized debugging/tests/review skills as needed.
+Use `$implement-plan path/to/plan.md` or provide a plan directly. Inputs are scope, constraints and checks; outputs are the implementation and verification report. A plan may be supplied directly in chat or as a file; this skill does not require Plan mode. econ-ra can create and execute its own research plan, so a second skill is optional. Python/Bash supports optional saved-plan discovery. Use this instead of the retired Superpowers plan executor; use the project’s own testing and review conventions; Superpowers is globally disabled.
 
 ## 14. thermo-nuclear-code-quality-review — strict maintainability audit
 

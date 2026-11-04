@@ -67,7 +67,7 @@ $parsepdf structure paper.pdf
 $parsepdf cache status
 ```
 
-Ordinary extraction does not require a wiki or a separate reading-note system. `paper-to-obsidian` is a retained complementary skill for explicitly requested Obsidian work; it is not part of this repository's installed catalog. Existing PDF annotation synchronization remains a separate persistent service.
+Ordinary extraction does not require a wiki or a separate reading-note system. The former `paper-to-obsidian` and `econometric-r-workflow` skills have been removed from the local setup. Existing PDF annotation synchronization remains a separate persistent service; removing a skill does not remove PDFs, reading notes, mappings, or that runtime.
 
 ### Review, then apply prose edits
 
@@ -174,7 +174,7 @@ python3 scripts/adopt.py --dry-run
 python3 scripts/adopt.py
 ```
 
-This calls the protected installer, appends a bounded preference block to your Codex `AGENTS.md`, and disables only the old Superpowers automatic router and plan executor. It preserves all other configuration and makes private backups under the XDG state directory. See [workflow inventory](docs/workflow-inventory.md). Refresh the session after configuration changes.
+This calls the protected installer, appends a bounded preference block to your Codex `AGENTS.md`, and disables Superpowers globally through plugin and per-skill settings. It preserves all other configuration and makes private backups under the XDG state directory. See [workflow inventory](docs/workflow-inventory.md). Refresh the session after configuration changes. Remotion skill files are kept outside global discovery and linked only into video projects; see [local skill scope](docs/skill-scope.md).
 
 Use `$copyedit`, `$econ-ra`, or another skill name in Codex. Slash examples inside imported packets are conversational aliases. Read prompts and invoke scripts relative to the actual installed `SKILL_DIR`; sibling skill references resolve relative to its parent. Native tool schemas always take precedence over packet examples. Models are inherited from the current session.
 
