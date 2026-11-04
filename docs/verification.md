@@ -2,7 +2,7 @@
 
 ## Verified
 
-- Cloned `jadrk040507/codex-skills`; source baseline `750481f`. Work performed on `codex-migration`, with the maintained migration to be pushed to `origin/main` after validation.
+- Cloned `jadrk040507/codex-skills`; source baseline `750481f`. Migration commit `2facf188221ef57dcba724e7ea0cf8b7b1514f0a` was pushed from `codex-migration` to `origin/main`; authenticated remote HEAD matched the local commit exactly.
 - Removed the user-wide installed Grammarly skill, Thesis skill copy, local `Documents/grammarly/grammarly-pro` source, and skill verification directory. Removed only `grammarly-pro` from `.agents/.skill-lock.json`; preserved unrelated lock fields.
 - Replaced two Thesis automatic skill-loading instructions. Preserved the manuscript's export/merge rules, historical export baselines, unrelated writing files, browser data and Grammarly account content.
 - Checked additional local skill locations and installation references. No remaining Grammarly skill copies or active installation registrations were found. Mentions explaining its removal are intentional; writing/account content is outside cleanup scope.
