@@ -1,3 +1,5 @@
+<!-- Codex adaptation: role blocks and model labels below are task descriptions, not API syntax. Inherit the session model. Read paths explicitly relative to the owning skill. Translate any illustrative question schema into the actual available tool: request_user_input_async uses {questions:[{title,options:[string]}]}; otherwise ask concise chat questions. Use existing answers and authorization before asking. -->
+
 # Task: Fractal Relevance Audit
 
 **Purpose:** Every structural node in a paper — section, subsection, subsubsection, and
@@ -14,13 +16,13 @@ path, because every rewrite must survive human review before it touches source f
 **Output:**
 - `notes/raw/relevance_audit.md` — the only output. Contains the RAP seed, purpose tree, violations with inline proposed rewrites, and summary dashboard. There is intentionally no machine-parseable sidecar — every rewrite is reviewed by a human before it touches source files.
 
-**Model:** Sonnet. This task requires paragraph-level judgment and cannot be done by Haiku.
+**Model:** session-default. This task requires paragraph-level judgment and cannot be done by session-default.
 
 ---
 
 ## Step 1: Build the RAP Seed
 
-**The orchestrator runs a user-facing interview before spawning this task** and writes the confirmed RAP to `notes/relevance_rap_seed.md`. The interview exists because Claude is not reliably good at extracting the RAP from a technical intro — it paraphrases thematic phrases and misses the author's preferred framing.
+**The orchestrator runs a user-facing interview before spawning this task** and writes the confirmed RAP to `notes/relevance_rap_seed.md`. The interview exists because Codex is not reliably good at extracting the RAP from a technical intro — it paraphrases thematic phrases and misses the author's preferred framing.
 
 **Preferred path: use the seed file.** If `notes/relevance_rap_seed.md` exists, read it and use it verbatim. Do not second-guess it or re-extract from the intro. Quote it under "RAP Seed" in the audit with the note "confirmed by user via interview."
 
@@ -55,7 +57,7 @@ The orchestrator may pass a `level_filter` parameter with one or more of:
 If `level_filter` is set, the audit still **walks the full tree** (so purpose-tree
 context and parent-goal resolution still work), but verdicts and rewrites are emitted
 **only for nodes at the requested levels**. Nodes outside the filter appear in the
-purpose tree with their heading and "Claude's read" line only — no verdict line and
+purpose tree with their heading and "Codex’s read" line only — no verdict line and
 no entry in the violations section.
 
 If `level_filter` is unset, audit all levels (default behavior).
@@ -104,7 +106,7 @@ yardstick the node must meet.
 | subsubsection  | The parent subsection's opener-sentence purpose                          |
 | paragraph      | The enclosing structural node's opener-sentence purpose                  |
 
-If a parent node itself has a broken opener (Claude cannot read its purpose), fall back one
+If a parent node itself has a broken opener (Codex cannot read its purpose), fall back one
 level up. Record that fallback in the node's `parent_goal` field so the user can see it.
 
 ---
@@ -161,9 +163,9 @@ Roll each node up to a single verdict: **pass / weak / fail**.
 - **pass** — no rewrite needed, OR the opener is good enough that a rewrite would be mere
   variation. Pass is the default for polished writing.
 
-### 4d. Claude's read of the node
+### 4d. Codex’s read of the node
 
-For every node (including passes), write one short sentence describing what Claude thinks
+For every node (including passes), write one short sentence describing what Codex thinks
 the node is doing for its parent. This is *not* a verdict — it is an interpretation the
 user can grade against the raw first sentence. Examples:
 
@@ -172,7 +174,7 @@ user can grade against the raw first sentence. Examples:
 - "show issuer incentives drive consumer choices (promised by intro §3)"
 - "motivate the empirical setting"
 
-If Claude cannot confidently state what the node is doing for its parent, the verdict is
+If Codex cannot confidently state what the node is doing for its parent, the verdict is
 at least `weak` — an opener that is hard to interpret is failing its job.
 
 ---
@@ -283,32 +285,32 @@ Structure:
 
 ---
 
-## How Claude Reads the Paper (Purpose Tree)
+## How Codex Reads the Paper (Purpose Tree)
 
-Each node shows the actual first sentence of its opener paragraph and Claude's
+Each node shows the actual first sentence of its opener paragraph and Codex’s
 one-sentence read of what the node is doing for its parent. A mismatch between
-the two is a signal that either the opener is misleading or Claude has misread
+the two is a signal that either the opener is misleading or Codex has misread
 the paper — spot-check these before trusting the rewrites below.
 
 - **Paper thesis:** "[quoted from intro]"
   - **§1 Introduction** (intro.tex:4)
     - *First sentence:* "In the U.S., Visa and Mastercard process 80% of card transactions..."
-    - *Claude's read:* establish the RAP
+    - *Codex’s read:* establish the RAP
     - *Verdict:* pass
   - **§2 Institutional Context** (context.tex:5)
     - *First sentence:* "This section describes the institutional setting of payment networks."
-    - *Claude's read:* provide the background the reader needs before §3
+    - *Codex’s read:* provide the background the reader needs before §3
     - *Verdict:* **weak** — roadmap opener; never names the "competitive bottleneck" framing
     - **§2.1 Payment networks** (context.tex:18)
       - *First sentence:* "Payment networks are two-sided platforms..."
-      - *Claude's read:* introduce the two-sided platform model
+      - *Codex’s read:* introduce the two-sided platform model
       - *Verdict:* pass
     - **§2.2 Durbin Amendment** (context.tex:47)
       - *First sentence:* "The Durbin Amendment capped debit interchange fees in 2010."
-      - *Claude's read:* motivate the empirical setting
+      - *Codex’s read:* motivate the empirical setting
       - *Verdict:* **fail** — opener is a fact, not an argument; no link to the reduced-form findings
       - *¶ (context.tex:52):* "Before the Amendment, debit interchange averaged 44 cents."
-        - *Claude's read:* pre-period baseline
+        - *Codex’s read:* pre-period baseline
         - *Verdict:* weak
   - **§3 Reduced-Form Facts** (reducedform.tex:12)
     - ...

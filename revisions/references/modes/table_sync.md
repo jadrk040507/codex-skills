@@ -1,3 +1,5 @@
+<!-- Codex adaptation: role blocks and model labels below are task descriptions, not API syntax. Inherit the session model. Read paths explicitly relative to the owning skill. Translate any illustrative question schema into the actual available tool: request_user_input_async uses {questions:[{title,options:[string]}]}; otherwise ask concise chat questions. Use existing answers and authorization before asking. -->
+
 # Table Sync Mode
 
 `/revisions sync-tables [table_file] [manuscript]` is a **standalone mode** for reconciling updated tables or data files with manuscript text. It is distinct from the main response-doc → manuscript alignment workflow and does not use claims, referee profiles, or the fixer-critic loop.
@@ -31,7 +33,7 @@ When bootstrap returns `table_sync`, the orchestrator MUST:
 
 ```
 Task: [revisions:table_sync] Reconcile updated tables with manuscript text
-model: "sonnet"
+model: "session-default"
 subagent_type: "general-purpose"
 
 Instructions:

@@ -1,14 +1,20 @@
 ---
 name: pangram
-description: >
-  Check text for AI-generated writing using the Pangram detection API. Returns a
-  verdict (AI / AI-assisted / human), an AI-vs-human mix, and the specific
-  passages that were flagged. Use when the user invokes '/pangram', pastes text
-  and asks "does this read as AI?", "is this AI-detectable?", "run this through
-  Pangram", or wants to verify a draft after a rewrite pass. Do NOT activate for
-  general questions about AI writing style — use the writing_standards or
-  copyedit skills for that.
+description: Use when explicitly requesting a Pangram AI-writing check; requires API
+  credentials and sends the requested text to Pangram.
 ---
+
+## Codex runtime contract
+
+Invoke with `$pangram` followed by the task. Slash examples below are conversational aliases, not registered Codex commands. Existing user authorization takes precedence over extra confirmation steps in historical work packets.
+
+
+Resolve `SKILL_DIR` from this SKILL.md location. Relative prompt, reference, asset, and script paths are relative to that directory; read them explicitly with the available file tool. Resolve sibling skills from the same installation root, with `$CODEX_HOME/skills` or `~/.codex/skills` as a fallback. `@path` below means read that file, not special tool syntax.
+
+Use the current session model. Task/Agent role blocks below describe work packets, not literal API calls; use available Codex subagent tools with inherited model only when delegation is available and authorized. This runtime contract takes precedence over historical packet tool schemas and orchestrator-only role restrictions. Otherwise execute phases sequentially and disclose that self-review lacks an independent critic. Ask only for inputs missing from the current request; use the available question tool or chat. Never invoke an unavailable named tool. Existing authorization governs requested edits.
+
+Run scripts from the user's project, never from installed skill code. Keep generated state in the project's `.research-work/` or the documented override directory. Do not change installed prompts or preferences during research; record proposed improvements in project notes and update the maintained source in a separate skill-maintenance task. Preserve user facts, citations, mathematical qualifications, and explicit project instructions.
+
 
 # Pangram AI-writing check
 
@@ -18,12 +24,12 @@ which passages read as machine-written.
 ## Usage
 
 ```bash
-python3 scripts/pangram_check.py draft.md              # check a file
-pbpaste | python3 scripts/pangram_check.py             # check the clipboard
-python3 scripts/pangram_check.py --text "..."          # check inline text
-python3 scripts/pangram_check.py draft.md --dashboard  # get a shareable link
-python3 scripts/pangram_check.py draft.md --json       # raw API response
-python3 scripts/pangram_check.py --models              # list available models
+python3 "$SKILL_DIR/scripts/pangram_check.py" draft.md              # check a file
+pbpaste | python3 "$SKILL_DIR/scripts/pangram_check.py"             # check the clipboard
+python3 "$SKILL_DIR/scripts/pangram_check.py" --text "..."          # check inline text
+python3 "$SKILL_DIR/scripts/pangram_check.py" draft.md --dashboard  # get a shareable link
+python3 "$SKILL_DIR/scripts/pangram_check.py" draft.md --json       # raw API response
+python3 "$SKILL_DIR/scripts/pangram_check.py" --models              # list available models
 ```
 
 Options: `--model` (`pangram-4` or `default`), `--show-human` to also print
@@ -45,10 +51,10 @@ directory of drafts, use the bulk script instead — it packs every file into as
 few jobs as the unit limit allows.
 
 ```bash
-python3 scripts/pangram_bulk.py chapter*.md              # one row per file
-python3 scripts/pangram_bulk.py drafts/*.md --csv out.csv     # spreadsheet
-python3 scripts/pangram_bulk.py drafts/*.md --dry-run     # cost first
-python3 scripts/pangram_bulk.py --resume blk_123         # refetch a past job
+python3 "$SKILL_DIR/scripts/pangram_bulk.py" chapter*.md              # one row per file
+python3 "$SKILL_DIR/scripts/pangram_bulk.py" drafts/*.md --csv out.csv     # spreadsheet
+python3 "$SKILL_DIR/scripts/pangram_bulk.py" drafts/*.md --dry-run     # cost first
+python3 "$SKILL_DIR/scripts/pangram_bulk.py" --resume blk_123         # refetch a past job
 ```
 
 Bulk prints a table (item, verdict, AI%, top score, confidence), then the most
@@ -72,8 +78,8 @@ Shared helpers live in `scripts/pangram_api.py`.
 ## Auth
 
 The API key is read in this order: `--api-key`, `$PANGRAM_API_KEY`,
-`$PANGRAM_API_KEY_FILE`, then `~/Dropbox/Claude/pangram/pangram.api`. The key
-file is already in place, so no setup is normally required. Never print the key
+`$PANGRAM_API_KEY_FILE`, then `~/.config/pangram/api-key`. The key
+file must be supplied by the user when no environment key is configured. Never print the key
 or paste it into a commit.
 
 ## Reading the output
@@ -129,7 +135,7 @@ When the user is trying to make a draft read as less AI-generated:
    under it.
 2. Report the flagged passages verbatim — the character ranges map back into the
    source file.
-3. Rewrite only the flagged spans. The `writing_standards` skill
+3. Rewrite only the flagged spans. The `writing-standards` skill
    (`ai_detection_rules.md`, `vocabulary_ban_list.md`) has the concrete tells to
    remove; `/write-loop` runs a rewrite/critique loop against them.
 4. Re-run the check on the revision to confirm the score moved.
@@ -149,3 +155,5 @@ argued. Say what changed, not just that the number dropped.
 - Detectors have false positives. Heavily edited human prose, translated text,
   and formulaic academic boilerplate all skew AI-ward. Report the verdict as
   evidence, not proof.
+
+Detector labels are uncertain model outputs, not proof of authorship or plagiarism. Do not promise a text will pass a detector. No live API test is part of local installation validation.

@@ -5,14 +5,14 @@
 set -e
 
 # Resolve CURRENT_DIR: use REVISIONS_PROJECT_DIR env var if set (points to
-# the working project), otherwise fall back to $PROJECT_ROOT/revisions/current
-# (git repo root), otherwise $(pwd)/revisions/current.
+# the working project), otherwise fall back to $PROJECT_ROOT/.research-work/revisions/current
+# (git repo root), otherwise $(pwd)/.research-work/revisions/current.
 if [ -n "${REVISIONS_PROJECT_DIR:-}" ]; then
-    CURRENT_DIR="$REVISIONS_PROJECT_DIR/revisions/current"
+    CURRENT_DIR="$REVISIONS_PROJECT_DIR/.research-work/revisions/current"
 elif PROJECT_ROOT="$(git rev-parse --show-toplevel 2>/dev/null)"; then
-    CURRENT_DIR="$PROJECT_ROOT/revisions/current"
+    CURRENT_DIR="$PROJECT_ROOT/.research-work/revisions/current"
 else
-    CURRENT_DIR="$(pwd)/revisions/current"
+    CURRENT_DIR="$(pwd)/.research-work/revisions/current"
 fi
 
 INVOCATION_MODE="${1:-}"  # First argument: "sync-tables" for table_sync mode

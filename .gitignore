@@ -40,3 +40,8 @@ writing_examples/**/*.log
 # API keys (synced via Dropbox, never committed)
 pangram/pangram.api
 *.api
+
+# Codex project runtime and validation output
+.research-work/
+.superpowers/
+*.pyc

@@ -1,3 +1,5 @@
+<!-- Codex adaptation: role blocks and model labels below are task descriptions, not API syntax. Inherit the session model. Read paths explicitly relative to the owning skill. Translate any illustrative question schema into the actual available tool: request_user_input_async uses {questions:[{title,options:[string]}]}; otherwise ask concise chat questions. Use existing answers and authorization before asking. -->
+
 # Task: Implement Review (Judgment-Based Apply)
 
 **Model:** Active session model — runs in the **orchestrator context, NOT a subagent.** The entire point of this path is to use the most capable model available to apply the review with editorial judgment: follow the author's voice, resolve conflicts between overlapping suggestions, adapt rewrites instead of pasting them, and skip suggestions that do not actually improve the text.
@@ -12,11 +14,11 @@
 
 | Path | Model | Behavior |
 |------|-------|----------|
-| `apply_marked` (`/copyedit apply`) | Haiku | Mechanical. Applies only items the user pre-marked `[x]`, verbatim as written. |
+| `apply_marked` (`/copyedit apply`) | session-default | Mechanical. Applies only items the user pre-marked `[x]`, verbatim as written. |
 | `interactive` (`/copyedit interactive`) | orchestrator | Walks items one-by-one for accept/reject/modify. |
 | **`implement` (this task)** | active model | **Judgment-based.** Reads everything, decides what and how to apply, adapts wording to voice and context, resolves conflicts. No pre-marking required. Aggressive by default. |
 
-Do not delegate the editing to a Haiku/Sonnet subagent. If subagents do the writing, the judgment this path exists to provide is lost.
+Do not delegate the editing to a session-default/session-default subagent. If subagents do the writing, the judgment this path exists to provide is lost.
 
 ---
 

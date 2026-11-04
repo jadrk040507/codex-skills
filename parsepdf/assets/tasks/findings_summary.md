@@ -1,5 +1,7 @@
+<!-- Codex adaptation: role blocks and model labels below are task descriptions, not API syntax. Inherit the session model. Read paths explicitly relative to the owning skill. Translate any illustrative question schema into the actual available tool: request_user_input_async uses {questions:[{title,options:[string]}]}; otherwise ask concise chat questions. Use existing answers and authorization before asking. -->
+
 ---
-**Model Directive:** Use **Sonnet** for findings summaries. This task requires domain understanding of economics research to identify key quantitative findings and interpret what tables show.
+**Model Directive:** Use **session-default** for findings summaries. This task requires domain understanding of economics research to identify key quantitative findings and interpret what tables show.
 ---
 
 # Findings Summary

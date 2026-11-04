@@ -1,5 +1,7 @@
+<!-- Codex adaptation: role blocks and model labels below are task descriptions, not API syntax. Inherit the session model. Read paths explicitly relative to the owning skill. Translate any illustrative question schema into the actual available tool: request_user_input_async uses {questions:[{title,options:[string]}]}; otherwise ask concise chat questions. Use existing answers and authorization before asking. -->
+
 ---
-**Model Directive:** Use **Haiku** for text cleaning. This task involves text normalization and artifact removal—mechanical operations only.
+**Model Directive:** Use **session-default** for text cleaning. This task involves text normalization and artifact removal—mechanical operations only.
 ---
 
 # Text Cleaning Task

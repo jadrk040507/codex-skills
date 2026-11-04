@@ -1,5 +1,7 @@
+<!-- Codex adaptation: role blocks and model labels below are task descriptions, not API syntax. Inherit the session model. Read paths explicitly relative to the owning skill. Translate any illustrative question schema into the actual available tool: request_user_input_async uses {questions:[{title,options:[string]}]}; otherwise ask concise chat questions. Use existing answers and authorization before asking. -->
+
 ---
-**Model Directive:** Use **Haiku** for QA checks. This task involves structure verification and mechanical validation—no domain reasoning needed.
+**Model Directive:** Use **session-default** for QA checks. This task involves structure verification and mechanical validation—no domain reasoning needed.
 ---
 
 # Quality Assurance Check
@@ -73,7 +75,7 @@ table reference, which is visible on sight.
   ],
   "coverage": {
     "gate": "pass",
-    "gate_command": "./scripts/verify_coverage.sh work/[PAPER_NAME] output/[PAPER_NAME].md",
+    "gate_command": "bash "$SKILL_DIR/scripts/verify_coverage.sh" work/[PAPER_NAME] output/[PAPER_NAME].md",
     "inventory_headers": 39,
     "headers_present_in_output": 39,
     "missing_headers": [],

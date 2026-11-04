@@ -1,10 +1,12 @@
+<!-- Codex adaptation: role blocks and model labels below are task descriptions, not API syntax. Inherit the session model. Read paths explicitly relative to the owning skill. Translate any illustrative question schema into the actual available tool: request_user_input_async uses {questions:[{title,options:[string]}]}; otherwise ask concise chat questions. Use existing answers and authorization before asking. -->
+
 # Prove-loop startup
 
 The orchestrator runs this once per invocation, before creating any state file.
 
 ## What to collect
 
-Use **AskUserQuestion** to gather four inputs (in order). If the user invoked
+Use **request_user_input_async (or a concise chat question)** to gather four inputs (in order). If the user invoked
 `/prove-loop <path>`, treat the path as an existing draft (rambly or partial)
 and confirm in question 2.
 
@@ -60,7 +62,7 @@ uncertain, do not ask further — use the default.
 ## After collection
 
 1. Echo back the resolved settings as a compact table and ask for confirmation
-   (AskUserQuestion, yes/no). Last chance to correct a misread of the
+   (request_user_input_async (or a concise chat question), yes/no). Last chance to correct a misread of the
    theorem statement or persona.
 
 2. Prepare the seed file. The orchestrator writes `current/seed.tex`

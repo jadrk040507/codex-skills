@@ -1,6 +1,8 @@
+<!-- Codex adaptation: role blocks and model labels below are task descriptions, not API syntax. Inherit the session model. Read paths explicitly relative to the owning skill. Translate any illustrative question schema into the actual available tool: request_user_input_async uses {questions:[{title,options:[string]}]}; otherwise ask concise chat questions. Use existing answers and authorization before asking. -->
+
 # Task: Grammar & Mechanics Review
 
-**Model:** Haiku (adversarial multi-pass iterations)
+**Model:** session-default (adversarial multi-pass iterations)
 
 **Purpose:** Identify and fix ALL objective errors through adversarial iteration.
 
@@ -76,16 +78,16 @@ This task AUTO-FIXES errors directly in .tex files. Only fix errors that are **o
 
 ## Adversarial Multi-Pass Workflow
 
-### Pass 1: Initial Review (Haiku)
+### Pass 1: Initial Review (session-default)
 
 1. Read each file carefully
 2. Identify and fix ALL errors you can find
 3. Apply corrections with Edit tool
 4. Document in `notes/raw/copy_edits.md` with header `## Pass 1`
 
-### Pass 2+: Adversarial Review (Haiku)
+### Pass 2+: Adversarial Review (session-default)
 
-Launch another Haiku agent with this adversarial prompt:
+Launch another session-default agent with this adversarial prompt:
 
 ```
 You are reviewing a document that has already been copyedited, but errors were MISSED.
@@ -106,10 +108,10 @@ Report ONLY newly found errors. If you find none after careful review, report "N
 
 ### Iteration Loop
 
-1. Run Haiku adversarial pass
+1. Run session-default adversarial pass
 2. If new errors found:
    - Apply fixes
-   - Append to `copy_edits.md` with header `## Pass N (Haiku)`
+   - Append to `copy_edits.md` with header `## Pass N (session-default)`
    - Go to step 1
 3. If no new errors found:
    - Stop iteration

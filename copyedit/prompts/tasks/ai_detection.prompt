@@ -1,3 +1,5 @@
+<!-- Codex adaptation: role blocks and model labels below are task descriptions, not API syntax. Inherit the session model. Read paths explicitly relative to the owning skill. Translate any illustrative question schema into the actual available tool: request_user_input_async uses {questions:[{title,options:[string]}]}; otherwise ask concise chat questions. Use existing answers and authorization before asking. -->
+
 # Task: AI Detection (Punctuation, Structure & Language)
 
 **Scope:** AI-specific patterns ONLY. This task does NOT cover:
@@ -5,7 +7,7 @@
 - Sentence rhythm/monotony (→ `sentence_analysis.prompt`)
 - Passive voice issues (→ `sentence_analysis.prompt`)
 
-**Model:** Haiku (pattern recognition for both punctuation and language patterns)
+**Model:** session-default (pattern recognition for both punctuation and language patterns)
 
 **Output:**
 - `notes/raw/ai_detection.md` — Pattern identification (what was found), severity-sorted
@@ -138,4 +140,4 @@ Before finalizing flags for any suspected-LLM section, verify these rules and pa
 - [ ] Technical terms (strategic complementarities, moral hazard, adverse selection, GE effects) used per their formal definitions
 - [ ] Overall: would a reader familiar with LLM writing recognize this as AI-generated?
 
-**Note:** Items flagged in Part C are quick pattern detections. The `writing_quality` task (Sonnet) provides definitive paragraph-level assessment with actionable rewrites. When both tasks flag the same passage, `writing_quality` takes precedence during wrapup deduplication.
+**Note:** Items flagged in Part C are quick pattern detections. The `writing_quality` task (session-default) provides definitive paragraph-level assessment with actionable rewrites. When both tasks flag the same passage, `writing_quality` takes precedence during wrapup deduplication.

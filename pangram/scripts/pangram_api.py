@@ -10,7 +10,7 @@ import urllib.request
 from pathlib import Path
 
 BASE = "https://text.external-api.pangram.com"
-DEFAULT_KEY_FILE = Path.home() / "Dropbox" / "Claude" / "pangram" / "pangram.api"
+DEFAULT_KEY_FILE = Path.home() / "Dropbox" / "Codex" / "pangram" / "pangram.api"
 
 # Segments shorter than this are rejected or scored unreliably by the API.
 MIN_WORDS = 50

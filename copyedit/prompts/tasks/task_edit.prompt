@@ -1,3 +1,5 @@
+<!-- Codex adaptation: role blocks and model labels below are task descriptions, not API syntax. Inherit the session model. Read paths explicitly relative to the owning skill. Translate any illustrative question schema into the actual available tool: request_user_input_async uses {questions:[{title,options:[string]}]}; otherwise ask concise chat questions. Use existing answers and authorization before asking. -->
+
 # Task: Task-First Edit with Principle Guardrails
 
 **Purpose:** Execute a free-form editing task on a file, then apply writing principle guardrails to every new or changed sentence. The task goal is primary; principles are a quality filter on the result.
@@ -35,7 +37,7 @@ Extract from the user's request:
 - **`--aggressive`** (optional): if present, skip approval prompts and apply edits directly.
   Also triggered by phrases like "be aggressive", "I'll review the git diff", "just fix it".
 
-If no file is specified, use AskUserQuestion:
+If no file is specified, use request_user_input_async (or a concise chat question):
 ```json
 {
   "header": "File required",
@@ -56,7 +58,7 @@ If no scope is given and the file exceeds 200 lines, warn the user:
 The file has N lines. Reading the full file may be slow.
 ```
 
-Use AskUserQuestion:
+Use request_user_input_async (or a concise chat question):
 ```json
 {
   "header": "Large file",
@@ -168,7 +170,7 @@ Edit only the specified file.
 Process each file **sequentially**:
 
 1. Read file, execute task, apply guardrails, present diff
-2. AskUserQuestion: Apply / Skip / Reject
+2. request_user_input_async (or a concise chat question): Apply / Skip / Reject
 3. Move to next file
 
 Do NOT batch all files into one diff. Confirm per file.

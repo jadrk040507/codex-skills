@@ -1,0 +1,77 @@
+{
+  "skills": {
+    "academic-slide-style": {
+      "path": "academic-slide-style",
+      "dependencies": []
+    },
+    "beamer": {
+      "path": "beamer",
+      "dependencies": []
+    },
+    "copyedit": {
+      "path": "copyedit",
+      "dependencies": [
+        "writing-standards"
+      ]
+    },
+    "econ-ra": {
+      "path": "econ-ra",
+      "dependencies": [
+        "writing-standards"
+      ]
+    },
+    "implement-plan": {
+      "path": "implement-plan",
+      "dependencies": []
+    },
+    "pangram": {
+      "path": "pangram",
+      "dependencies": []
+    },
+    "parsepdf": {
+      "path": "parsepdf",
+      "dependencies": []
+    },
+    "plumber": {
+      "path": "plumber",
+      "dependencies": []
+    },
+    "prove-loop": {
+      "path": "prove-loop",
+      "dependencies": []
+    },
+    "revisions": {
+      "path": "revisions",
+      "dependencies": [
+        "copyedit",
+        "writing-standards"
+      ]
+    },
+    "slides": {
+      "path": "slides",
+      "dependencies": []
+    },
+    "thermo-nuclear-code-quality-review": {
+      "path": "thermo-nuclear-code-quality-review",
+      "dependencies": []
+    },
+    "write-loop": {
+      "path": "write-loop",
+      "dependencies": [
+        "copyedit",
+        "writing-standards"
+      ]
+    },
+    "writing-standards": {
+      "path": "writing-standards",
+      "dependencies": []
+    }
+  },
+  "unavailable": {
+    "delegate": "External Cursor/Antigravity CLIs and provider cost assumptions are not available; use native Codex delegation when requested.",
+    "log-sync": "Claude lifecycle hooks and transcript schemas have no validated Codex replacement here.",
+    "self-improve": "Depends on Claude transcript scanners, private Dropbox paths, and log-sync.",
+    "taskmaster": "PTY injection and internal event formats are not validated against this Codex runtime; automatic continuation is excluded.",
+    "telegram-multi": "Requires the Claude Telegram channel plugin; no equivalent connected integration is available."
+  }
+}

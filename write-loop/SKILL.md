@@ -1,7 +1,20 @@
 ---
 name: write-loop
-description: Iterative writing with an actor-critic loop. Asks the user for a goal (e.g. "sound less AI") and a critic persona (harsh editor, McCloskey-strict, generous mentor, hostile referee, diagnostic voice, or custom), then rewrites the target text, has a fresh-eyes critic grade against the goal and shared writing standards, and iterates until clean, stagnant, or max iterations. Only activate when the user explicitly invokes '/write-loop'.
+description: Use when explicitly requesting iterative academic rewriting with a stated
+  goal, critic persona, and bounded review loop.
 ---
+
+## Codex runtime contract
+
+Invoke with `$write-loop` followed by the task. Slash examples below are conversational aliases, not registered Codex commands. Existing user authorization takes precedence over extra confirmation steps in historical work packets.
+
+
+Resolve `SKILL_DIR` from this SKILL.md location. Relative prompt, reference, asset, and script paths are relative to that directory; read them explicitly with the available file tool. Resolve sibling skills from the same installation root, with `$CODEX_HOME/skills` or `~/.codex/skills` as a fallback. `@path` below means read that file, not special tool syntax.
+
+Use the current session model. Task/Agent role blocks below describe work packets, not literal API calls; use available Codex subagent tools with inherited model only when delegation is available and authorized. This runtime contract takes precedence over historical packet tool schemas and orchestrator-only role restrictions. Otherwise execute phases sequentially and disclose that self-review lacks an independent critic. Ask only for inputs missing from the current request; use the available question tool or chat. Never invoke an unavailable named tool. Existing authorization governs requested edits.
+
+Run scripts from the user's project, never from installed skill code. Keep generated state in the project's `.research-work/` or the documented override directory. Do not change installed prompts or preferences during research; record proposed improvements in project notes and update the maintained source in a separate skill-maintenance task. Preserve user facts, citations, mathematical qualifications, and explicit project instructions.
+
 
 # write-loop
 
@@ -19,13 +32,13 @@ formats are out of scope.
 
 ## Dependencies
 
-- The `copyedit` skill must be installed at `~/.claude/skills/copyedit/`.
+- The `copyedit` skill must be installed at `../copyedit/`.
   This skill reads copyedit's files at runtime through `@` references:
-  - `~/.claude/skills/copyedit/references/writing_quality_standards.md`
-  - `~/.claude/skills/copyedit/prompts/shared/components/surface_critic.prompt`
-- The `writing_standards` skill must be installed at `~/.claude/skills/writing_standards/`.
+  - `../copyedit/references/writing_quality_standards.md`
+  - `../copyedit/prompts/shared/components/surface_critic.prompt`
+- The `writing-standards` skill must be installed at `../writing-standards/`.
   The actor and critic read its author-voice spec at runtime:
-  - `~/.claude/skills/writing_standards/voice_spec.md`
+  - `../writing-standards/voice_spec.md`
 
   **Design constraint:** write-loop never copies those files. Editing
   copyedit's principles or surface rules automatically propagates to
@@ -36,7 +49,7 @@ formats are out of scope.
 
 ```
 SKILL_DIR   = path to this skill (resolve at runtime)
-CURRENT_DIR = ./write-loop/current        # working area (gitignored via rsync exclude)
+CURRENT_DIR = ./.research-work/write-loop/current        # working area (gitignored via rsync exclude)
 STATE_FILE  = $CURRENT_DIR/state.json
 ITER_DIR    = $CURRENT_DIR/iter_{N}/      # per-iteration text.md + critique.md
 FINAL       = $CURRENT_DIR/final.md       # produced by loop.sh finalize
@@ -50,7 +63,7 @@ FINAL       = $CURRENT_DIR/final.md       # produced by loop.sh finalize
 
 ### Phase 1 — Startup (ask the user)
 
-Read `@prompts/startup.md` and follow it. Use **AskUserQuestion** for each of:
+Read `@prompts/startup.md` and follow it. Use **request_user_input_async (or a concise chat question)** for each of:
 goal, persona, scope, max iterations. On confirmation, call:
 
 ```bash
@@ -65,10 +78,10 @@ SOURCE_PATH="<path>" GOAL="<goal>" PERSONA="<persona>" SCOPE="<scope>" \
 
 Repeat until `loop.sh status` reports `should_stop: true`:
 
-1. **Actor** (Opus subagent, fresh context):
+1. **Actor** (session-default subagent, fresh context):
    ```
    Task: [write-loop:actor] Rewrite iter_{N}
-   model: "opus"
+   model: "session-default"
    subagent_type: "general-purpose"
 
    Instructions:
@@ -85,10 +98,10 @@ Repeat until `loop.sh status` reports `should_stop: true`:
    Return: {iter, bytes, declined_flags}
    ```
 
-2. **Critic** (Sonnet subagent, fresh context — never sees actor prompt):
+2. **Critic** (session-default subagent, fresh context — never sees actor prompt):
    ```
    Task: [write-loop:critic] Critique iter_{N}
-   model: "sonnet"
+   model: "session-default"
    subagent_type: "general-purpose"
 
    Instructions:
@@ -112,7 +125,7 @@ Repeat until `loop.sh status` reports `should_stop: true`:
    - `should_stop: true, stop_reason: "clean"` → goto Phase 3.
    - `should_stop: true, stop_reason: "max_iterations"` → goto Phase 3, note cap hit.
    - `should_stop: true, stop_reason: "stagnation"` → goto Phase 3, ask the
-     user whether to continue (AskUserQuestion). Two identical `issues_remaining`
+     user whether to continue (request_user_input_async (or a concise chat question)). Two identical `issues_remaining`
      in a row means the loop can't close the remaining gap — useful signal.
    - `should_stop: false` → back to step 1 with N+1.
 

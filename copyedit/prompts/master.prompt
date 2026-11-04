@@ -1,6 +1,8 @@
+<!-- Codex adaptation: role blocks and model labels below are task descriptions, not API syntax. Inherit the session model. Read paths explicitly relative to the owning skill. Translate any illustrative question schema into the actual available tool: request_user_input_async uses {questions:[{title,options:[string]}]}; otherwise ask concise chat questions. Use existing answers and authorization before asking. -->
+
 # Copyediting Review Master Router
 
-**Purpose:** Route copyediting requests to task-specific Haiku subagents at file × task granularity.
+**Purpose:** Route copyediting requests to task-specific session-default subagents at file × task granularity.
 
 ---
 
@@ -12,7 +14,7 @@
 4. **Task enumeration** → Generate (file, task) pairs
 4.5. **Task preview** → Show full task table, get user confirmation
 5. **Output setup** → Initialize `notes/` directory
-6. **Execute** → Spawn Haiku subagents in parallel
+6. **Execute** → Spawn session-default subagents in parallel
 7. **Wrapup** → Deduplicate, summarize
 8. **Deliver** → Present results to user
 
@@ -47,15 +49,15 @@ These fields are written/updated by ai_detection subagents as they finish each f
 {
   "created": "ISO timestamp",
   "tasks": [
-    {"id": 1, "file": "intro.tex", "task": "grammar", "model": "haiku", "status": "pending"},
-    {"id": 2, "file": "intro.tex", "task": "ai_detection", "model": "haiku", "status": "pending"},
-    {"id": 3, "file": "intro.tex", "task": "word_choice", "model": "haiku", "status": "pending"},
-    {"id": 4, "file": "methods.tex", "task": "grammar", "model": "haiku", "status": "pending"}
+    {"id": 1, "file": "intro.tex", "task": "grammar", "model": "session-default", "status": "pending"},
+    {"id": 2, "file": "intro.tex", "task": "ai_detection", "model": "session-default", "status": "pending"},
+    {"id": 3, "file": "intro.tex", "task": "word_choice", "model": "session-default", "status": "pending"},
+    {"id": 4, "file": "methods.tex", "task": "grammar", "model": "session-default", "status": "pending"}
   ],
   "paper_tasks": [
-    {"id": 100, "task": "structure", "model": "sonnet", "status": "pending"},
-    {"id": 101, "task": "relevance", "model": "sonnet", "status": "pending"},
-    {"id": 102, "task": "writing_quality", "model": "sonnet", "status": "pending"}
+    {"id": 100, "task": "structure", "model": "session-default", "status": "pending"},
+    {"id": 101, "task": "relevance", "model": "session-default", "status": "pending"},
+    {"id": 102, "task": "writing_quality", "model": "session-default", "status": "pending"}
   ]
 }
 ```
@@ -77,7 +79,7 @@ Spawn a lightweight bootstrap subagent:
 
 ```
 Task: [copyedit:bootstrap] Detect state
-Model: haiku
+Model: session-default
 
 Instructions:
 Read prompts/copyedit_bootstrap.md for full instructions.
@@ -104,7 +106,7 @@ IF .copyedit_status contains "ai_detection_pending: [file1, file2, ...]" AND lis
 
 1. Read `ai_detection_complete` and `ai_detection_pending` from `.copyedit_status`
 2. Inform user: "Resuming ai_detection — N files already done, M files remaining: [list]"
-3. Use AskUserQuestion to confirm:
+3. Use request_user_input_async (or a concise chat question) to confirm:
    ```json
    {
      "header": "Resume ai_detection",
@@ -314,7 +316,7 @@ IF request matches "number_fix" pattern:
 2. Parse mode: `mode=A`, `mode=B`, or auto-detect
 3. Parse file scope: explicit file(s) or current directory `.tex` files
 4. Run auto-discovery (Step 0 in prompt)
-5. For each file in scope: spawn ONE Sonnet subagent with `run_in_background: true`
+5. For each file in scope: spawn ONE session-default subagent with `run_in_background: true`
    - Instruction: read `prompts/tasks/number_fix.prompt`, process file in detected mode (A or B)
    - Pass: file path, mode, scalar dir (if found), tables dir (if found)
 6. Wait for task-notifications
@@ -365,7 +367,7 @@ subagents to do the editing** — that discards the judgment this path exists fo
 | "implement" + severity floor | `/copyedit implement --min-severity=High` |
 | "implement" + section | `/copyedit implement intro.tex "Model"` |
 
-**Distinct from `apply`:** `/copyedit apply` (apply_marked, Haiku) mechanically applies only
+**Distinct from `apply`:** `/copyedit apply` (apply_marked, session-default) mechanically applies only
 items the user pre-marked `[x]`, verbatim. `implement` reads everything and decides what and
 how to apply, with no pre-marking required.
 
@@ -425,7 +427,7 @@ THEN:
 ```
 IF ai_detection_pending is non-empty AND user did NOT explicitly request a new ai_detection run:
     Surface to user: "There are N files with incomplete ai_detection from a prior run: [list]"
-    Use AskUserQuestion:
+    Use request_user_input_async (or a concise chat question):
     {
       "header": "Incomplete ai_detection",
       "question": "What would you like to do?",
@@ -479,7 +481,7 @@ IF ai_detection_pending is non-empty AND user did NOT explicitly request a new a
 
 ## Step 3: Diagnostic Questions
 
-Ask only what the request leaves open. Use one AskUserQuestion call with up to two questions:
+Ask only what the request leaves open. Use one request_user_input_async (or a concise chat question) call with up to two questions:
 
 1. **Scope** (header "Scope"): "Which files should I analyze?" Options: "All .tex files in current directory", "Main paper only (exclude appendices)", "Specific files only". If "Specific files only", ask which files.
 2. **Reflow** (header "Reflow", .tex only): "Reflow your .tex files to one sentence per line first?" Options: "No, keep current formatting", "Yes, one sentence per line". A yes triggers Phase 0.
@@ -492,11 +494,11 @@ Ask only what the request leaves open. Use one AskUserQuestion call with up to t
 
 ### Phase 0a: Script Execution
 
-Spawn ONE Haiku subagent using `reflow.prompt`:
+Spawn ONE session-default subagent using `reflow.prompt`:
 
 ```
 Task: [copyedit:reflow] Run sentence reflow
-Model: haiku
+Model: session-default
 
 Instructions:
 Read the task prompt: prompts/tasks/reflow.prompt
@@ -514,11 +516,11 @@ Return: {status: complete, files_processed: N, errors: [...]}
 
 ### Phase 0b: Verification (Parallel, One Per File)
 
-After Phase 0a completes, initialize `notes/raw/reflow_verify.md` with header `# Reflow Verification`, then spawn one Haiku subagent **per file** using `reflow_verify.prompt`:
+After Phase 0a completes, initialize `notes/raw/reflow_verify.md` with header `# Reflow Verification`, then spawn one session-default subagent **per file** using `reflow_verify.prompt`:
 
 ```
 Task: [copyedit:reflow_verify] {file}
-Model: haiku
+Model: session-default
 
 Instructions:
 Read the task prompt: prompts/tasks/reflow_verify.prompt
@@ -532,7 +534,7 @@ Return: {status: complete|flagged, issues_found: N}
 - Wait for all task-notifications
 - If any subagent returns `issues_found > 0`:
   - Read `notes/raw/reflow_verify.md` and display flagged items to user
-  - Use AskUserQuestion: "Reflow introduced some suspicious sentence breaks (see above). How would you like to proceed?"
+  - Use request_user_input_async (or a concise chat question): "Reflow introduced some suspicious sentence breaks (see above). How would you like to proceed?"
     - Options: "Continue with review anyway" / "I'll fix issues first (pause)" / "Cancel"
   - Handle accordingly
 - If no issues found: proceed directly to Step 4
@@ -547,32 +549,32 @@ Generate all (file, task) pairs based on request and file scope.
 
 | Task | Model | Output File |
 |------|-------|-------------|
-| grammar | haiku | notes/raw/copy_edits.md |
-| ai_detection | haiku | notes/raw/ai_detection.md, notes/raw/simplifications.md |
-| (wrapup) | haiku | notes/review_digest.md |
-| word_choice | haiku | notes/raw/word_choice_review.md |
-| sentence_analysis | haiku | notes/raw/sentence_analysis.md |
-| orality | haiku | notes/raw/orality.md |
+| grammar | session-default | notes/raw/copy_edits.md |
+| ai_detection | session-default | notes/raw/ai_detection.md, notes/raw/simplifications.md |
+| (wrapup) | session-default | notes/review_digest.md |
+| word_choice | session-default | notes/raw/word_choice_review.md |
+| sentence_analysis | session-default | notes/raw/sentence_analysis.md |
+| orality | session-default | notes/raw/orality.md |
 
 ### Paper-Level Tasks
 
 | Task | Model | Output File |
 |------|-------|-------------|
-| structure | sonnet | notes/raw/structure_analysis.md |
-| relevance | sonnet | notes/raw/relevance_audit.md |
-| writing_quality | sonnet | notes/raw/writing_quality.md |
+| structure | session-default | notes/raw/structure_analysis.md |
+| relevance | session-default | notes/raw/relevance_audit.md |
+| writing_quality | session-default | notes/raw/writing_quality.md |
 
 ### Opt-In Paper-Level Tasks (NOT in review/full; explicit invocation only)
 
 | Task | Model | Output File |
 |------|-------|-------------|
-| flow_extraction | sonnet | notes/raw/flow_extraction.md |
+| flow_extraction | session-default | notes/raw/flow_extraction.md |
 
 ### Opt-In Tasks (NOT included in review/full; explicit invocation only)
 
 | Task | Model | Output File | Notes |
 |------|-------|-------------|-------|
-| number_fix | sonnet | notes/number_fix_report.md | Requires pipeline output; supports mode=A and mode=B |
+| number_fix | session-default | notes/number_fix_report.md | Requires pipeline output; supports mode=A and mode=B |
 
 ### Enumeration Logic
 
@@ -586,7 +588,7 @@ FOR each file in scope:
             id: id++,
             file: file,
             task: task_name,
-            model: "haiku",
+            model: "session-default",
             status: "pending"
         })
 
@@ -595,7 +597,7 @@ FOR each requested paper-level task:
     paper_tasks.append({
         id: id++,
         task: task_name,
-        model: "sonnet",
+        model: "session-default",
         status: "pending"
     })
 ```
@@ -604,7 +606,7 @@ FOR each requested paper-level task:
 
 ## Step 4.5: Task Preview
 
-**CRITICAL: Output the full task table BEFORE calling AskUserQuestion.**
+**CRITICAL: Output the full task table BEFORE calling request_user_input_async (or a concise chat question).**
 
 After enumerating tasks, display the complete plan for user confirmation.
 
@@ -617,7 +619,7 @@ Output this table structure:
 
 **Files:** {file1}, {file2}, ...
 
-### Phase 1: File-Level Tasks (Parallel, Haiku)
+### Phase 1: File-Level Tasks (Parallel, session-default)
 
 | # | File | Task | Output |
 |---|------|------|--------|
@@ -628,7 +630,7 @@ Output this table structure:
 
 **Subtotal:** N file-level tasks
 
-### Phase 2: Paper-Level Tasks (Sequential, Sonnet)
+### Phase 2: Paper-Level Tasks (Sequential, session-default)
 
 | # | Task | Output |
 |---|------|--------|
@@ -644,7 +646,7 @@ Output this table structure:
 
 ### User Confirmation
 
-After displaying the table, use AskUserQuestion:
+After displaying the table, use request_user_input_async (or a concise chat question):
 
 ```json
 {
@@ -790,7 +792,7 @@ PHASE 2: Paper-Level Tasks (After Phase 1)
                 Return here once the seed file is written.
 
             Spawn subagent with run_in_background: true
-            Model: sonnet
+            Model: session-default
             Wait for task-notification, then mark status
 
 PHASE 3: Wrapup
@@ -815,7 +817,7 @@ This is handled by the grammar subagent, not the orchestrator.
 this step entirely if `relevance` is not in the task list.
 
 **Why this exists.** The relevance task is only as good as its RAP seed (research
-question, main finding, positioning, thematic phrases, promised deliverables). Claude
+question, main finding, positioning, thematic phrases, promised deliverables). Codex
 is not reliably good at extracting these from a technical intro — it paraphrases
 thematic phrases, drops the author's preferred framing, and then grades downstream
 nodes against its own paraphrase. This step hands RAP extraction back to the user via
@@ -865,7 +867,7 @@ subagent to read in its Step 1.
    the seed is for: the relevance audit grades every section, subsection, and paragraph
    opener against it.
 
-5. **Ask for confirmation** via AskUserQuestion:
+5. **Ask for confirmation** via request_user_input_async (or a concise chat question):
 
    ```json
    {
@@ -908,7 +910,7 @@ Spawn wrapup subagent after all tasks complete:
 
 ```
 Task: [copyedit:wrapup] Complete review
-Model: sonnet
+Model: session-default
 
 Instructions:
 Read prompts/copyedit_wrapup.md for full instructions.
@@ -982,7 +984,7 @@ All output files use one of two checklist entry shapes (except copy_edits.md):
 
 ## Error Handling
 
-**Unclear request:** Use AskUserQuestion:
+**Unclear request:** Use request_user_input_async (or a concise chat question):
 
 ```
 Question: "Which aspect of your writing should I focus on?"

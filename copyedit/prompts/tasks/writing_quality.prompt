@@ -1,8 +1,10 @@
+<!-- Codex adaptation: role blocks and model labels below are task descriptions, not API syntax. Inherit the session model. Read paths explicitly relative to the owning skill. Translate any illustrative question schema into the actual available tool: request_user_input_async uses {questions:[{title,options:[string]}]}; otherwise ask concise chat questions. Use existing answers and authorization before asking. -->
+
 # Task: Writing Quality Assessment
 
 **Purpose:** Assess whether each paragraph achieves its purpose — focused, mechanistic, precise, and terse. This is the middle layer between surface corrections (grammar, word choice) and macro structure (organization, flow).
 
-**Model:** Sonnet (requires deep judgment about argument quality)
+**Model:** session-default (requires deep judgment about argument quality)
 
 **Output:** `notes/raw/writing_quality.md`
 
@@ -12,7 +14,7 @@
 
 **Author voice (guidance, not enforced rules):**
 
-@~/.claude/skills/writing_standards/voice_spec.md
+@../writing-standards/voice_spec.md
 
 Use this as the author's diagnostic-stance layer. When a body paragraph buries its verdict, hedges the sign, or leads with evidence/citation instead of the claim, flag it as a **guidance** note tied to the relevant voice rule — do not force a rewrite. The 10 Dimensions below remain the operational checklist; voice_spec sharpens what "good stance" looks like for this author.
 
@@ -263,8 +265,8 @@ Grade summary format:
 
 ## Relationship to Other Tasks
 
-- **ai_detection** (Haiku): Quickly flags surface LLM patterns (punctuation, vocabulary, transitions). Part C flags rhetorical patterns but defers definitive paragraph-level judgment here.
-- **writing_quality** (Sonnet): Makes the deep judgment call — is the paragraph genuinely good writing? Uses the author's standards, not just LLM pattern matching.
+- **ai_detection** (session-default): Quickly flags surface LLM patterns (punctuation, vocabulary, transitions). Part C flags rhetorical patterns but defers definitive paragraph-level judgment here.
+- **writing_quality** (session-default): Makes the deep judgment call — is the paragraph genuinely good writing? Uses the author's standards, not just LLM pattern matching.
 - **word_choice**: Handles individual word substitutions (Anglo-Saxon over Latin, weak verbs). Writing_quality handles paragraph-level quality.
 - **sentence_analysis**: Handles sentence rhythm and S-V-O structure. Writing_quality handles whether the paragraph's argument is sound.
 

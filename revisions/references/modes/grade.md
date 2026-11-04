@@ -1,3 +1,5 @@
+<!-- Codex adaptation: role blocks and model labels below are task descriptions, not API syntax. Inherit the session model. Read paths explicitly relative to the owning skill. Translate any illustrative question schema into the actual available tool: request_user_input_async uses {questions:[{title,options:[string]}]}; otherwise ask concise chat questions. Use existing answers and authorization before asking. -->
+
 # Grade Mode
 
 `/revisions grade <theme> [files...]` is a **standalone mode** for grading the quality and consistency of all referee responses on a single thematic point. It does not require a prior full `/revisions` run — it works with just a response document and manuscript.
@@ -15,7 +17,7 @@ Use this mode when the user wants to:
 - `<theme>`: The thematic point to grade (e.g., "substitution assumption", "welfare decomposition")
 - `[files...]`: Optional explicit file paths. If omitted, uses `current/config.json` paths.
 
-If no config exists and no files are provided, use AskUserQuestion to collect:
+If no config exists and no files are provided, use request_user_input_async (or a concise chat question) to collect:
 1. Response document path
 2. Manuscript path(s)
 
@@ -28,7 +30,7 @@ When the invocation argument starts with `grade`, the orchestrator MUST:
 
 ```
 Task: [revisions:grade] Grade responses on theme: {theme}
-model: "opus"
+model: "session-default"
 subagent_type: "general-purpose"
 
 Instructions:

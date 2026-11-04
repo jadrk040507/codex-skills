@@ -8,7 +8,7 @@
 
 set -e
 
-WORK_DIR="${SLIDES_WORK_DIR:-$(pwd)/slides_work}"
+WORK_DIR="${SLIDES_WORK_DIR:-$(pwd)/.research-work/slides}"
 STATE_FILE="$WORK_DIR/qa_state.json"
 IMAGES_DIR="$WORK_DIR/slide_images"
 

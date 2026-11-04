@@ -93,7 +93,7 @@ for pdf in "${PDF_FILES[@]}"; do
     echo -e "${YELLOW}[$COUNT/$TOTAL]${NC} Processing: $BASENAME"
     echo -e "${BLUE}----------------------------------------${NC}"
 
-    if "$SCRIPT_DIR/process_paper.sh" $EXTRA_FLAGS "$pdf"; then
+    if bash "$SCRIPT_DIR/process_paper.sh" $EXTRA_FLAGS "$pdf"; then
         SUCCEEDED=$((SUCCEEDED + 1))
         echo -e "${GREEN}Completed: $BASENAME${NC}"
     else
@@ -116,6 +116,6 @@ fi
 echo ""
 echo "Next steps:"
 echo "1. Review cache/<paper_name>/segment_task.md for each paper"
-echo "2. Use Claude with prompts/ templates to process content"
+echo "2. Use Codex with assets/tasks/ templates to process content"
 echo "3. Assemble final markdown in output/"
 echo ""

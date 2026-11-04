@@ -1,12 +1,20 @@
 ---
 name: beamer
-description: |
-  Build Beamer (LaTeX) lecture slides for teaching and classroom discussion.
-  Uses the Kellogg Evergreen theme with an actor-critic visual QA loop.
-  Generates .tex source, compiles to PDF, then iteratively inspects and fixes
-  until visually clean. Only activate when user explicitly invokes '/beamer'.
-  Do NOT activate for general LaTeX or presentation questions.
+description: Use when creating or fixing LaTeX Beamer teaching slides with compilation
+  and visual quality checks.
 ---
+
+## Codex runtime contract
+
+Invoke with `$beamer` followed by the task. Slash examples below are conversational aliases, not registered Codex commands. Existing user authorization takes precedence over extra confirmation steps in historical work packets.
+
+
+Resolve `SKILL_DIR` from this SKILL.md location. Relative prompt, reference, asset, and script paths are relative to that directory; read them explicitly with the available file tool. Resolve sibling skills from the same installation root, with `$CODEX_HOME/skills` or `~/.codex/skills` as a fallback. `@path` below means read that file, not special tool syntax.
+
+Use the current session model. Task/Agent role blocks below describe work packets, not literal API calls; use available Codex subagent tools with inherited model only when delegation is available and authorized. This runtime contract takes precedence over historical packet tool schemas and orchestrator-only role restrictions. Otherwise execute phases sequentially and disclose that self-review lacks an independent critic. Ask only for inputs missing from the current request; use the available question tool or chat. Never invoke an unavailable named tool. Existing authorization governs requested edits.
+
+Run scripts from the user's project, never from installed skill code. Keep generated state in the project's `.research-work/` or the documented override directory. Do not change installed prompts or preferences during research; record proposed improvements in project notes and update the maintained source in a separate skill-maintenance task. Preserve user facts, citations, mathematical qualifications, and explicit project instructions.
+
 
 # Beamer Slide Builder
 
@@ -40,8 +48,8 @@ until the critic finds no issues or the iteration limit is reached.
 
 ```
 SKILL_DIR  = path to this skill (resolve at runtime)
-WORK_DIR   = ./beamer_work              # Working directory (gitignored)
-IMAGES_DIR = ./beamer_work/slide_images # Rendered slide images per iteration
+WORK_DIR   = ./.research-work/beamer              # Working directory (gitignored)
+IMAGES_DIR = ./.research-work/beamer/slide_images # Rendered slide images per iteration
 ```
 
 ## Dependencies
@@ -101,14 +109,14 @@ compiles with pdflatex. Do NOT inline this work in the orchestrator.
 
 ```
 Task: [beamer:actor] Generate .tex from approved outline
-model: "opus"
+model: "session-default"
 subagent_type: "general-purpose"
 
 Instructions:
 Read beamer/prompts/actor.md for the full procedure.
 
 Mode: generate
-WORK_DIR: <absolute path to ./beamer_work>
+WORK_DIR: <absolute path to ./.research-work/beamer>
 SKILL_DIR: <absolute path to this skill>
 TEX_PATH: <absolute path to target .tex inside WORK_DIR>
 
@@ -126,22 +134,22 @@ When the subagent returns, capture `tex_path` and `pdf_path` for Phase 3.
 This is the critical phase. Initialize and iterate:
 
 ```bash
-export BEAMER_WORK_DIR="./beamer_work"
-./beamer/scripts/qa_loop.sh init 5   # Max 5 iterations
+export BEAMER_WORK_DIR="./.research-work/beamer"
+bash "$SKILL_DIR/scripts/qa_loop.sh" init 5   # Max 5 iterations
 ```
 
 **Each iteration:**
 
 1. **Render** -- convert PDF to individual slide images:
    ```bash
-   ./beamer/scripts/qa_loop.sh render output.pdf
+   bash "$SKILL_DIR/scripts/qa_loop.sh" render output.pdf
    ```
 
 2. **Critique** -- spawn the critic as a **fresh Agent subagent** (no prior
    context, no .tex source):
    ```
    Task: [beamer:critic] Visual QA inspection
-   model: "sonnet"
+   model: "session-default"
    subagent_type: "general-purpose"
 
    Instructions:
@@ -156,7 +164,7 @@ export BEAMER_WORK_DIR="./beamer_work"
 
 3. **Record** -- feed the critic's total issue count to the loop:
    ```bash
-   ./beamer/scripts/qa_loop.sh next <total_issues>
+   bash "$SKILL_DIR/scripts/qa_loop.sh" next <total_issues>
    ```
 
 4. **Check stopping** -- parse the JSON output:
@@ -170,7 +178,7 @@ export BEAMER_WORK_DIR="./beamer_work"
 
    ```
    Task: [beamer:actor] Apply critic fixes to .tex
-   model: "opus"
+   model: "session-default"
    subagent_type: "general-purpose"
 
    Instructions:

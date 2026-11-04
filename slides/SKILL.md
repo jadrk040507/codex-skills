@@ -1,11 +1,20 @@
 ---
 name: slides
-description: |
-  Build polished presentation slides (pptx) with an actor-critic visual QA loop.
-  Generates slides via pptxgenjs, then iteratively renders, critiques, and fixes
-  until visually clean. Only activate when user explicitly invokes '/slides'.
-  Do NOT activate for general presentation questions.
+description: Use when creating or revising an editable presentation with an outline,
+  evidence, template, and visual quality checks.
 ---
+
+## Codex runtime contract
+
+Invoke with `$slides` followed by the task. Slash examples below are conversational aliases, not registered Codex commands. Existing user authorization takes precedence over extra confirmation steps in historical work packets.
+
+
+Resolve `SKILL_DIR` from this SKILL.md location. Relative prompt, reference, asset, and script paths are relative to that directory; read them explicitly with the available file tool. Resolve sibling skills from the same installation root, with `$CODEX_HOME/skills` or `~/.codex/skills` as a fallback. `@path` below means read that file, not special tool syntax.
+
+Use the current session model. Task/Agent role blocks below describe work packets, not literal API calls; use available Codex subagent tools with inherited model only when delegation is available and authorized. This runtime contract takes precedence over historical packet tool schemas and orchestrator-only role restrictions. Otherwise execute phases sequentially and disclose that self-review lacks an independent critic. Ask only for inputs missing from the current request; use the available question tool or chat. Never invoke an unavailable named tool. Existing authorization governs requested edits.
+
+Run scripts from the user's project, never from installed skill code. Keep generated state in the project's `.research-work/` or the documented override directory. Do not change installed prompts or preferences during research; record proposed improvements in project notes and update the maintained source in a separate skill-maintenance task. Preserve user facts, citations, mathematical qualifications, and explicit project instructions.
+
 
 # Slide Builder
 
@@ -27,8 +36,8 @@ orchestrator does not write pptxgenjs code or grade images inline.
 
 ```
 SKILL_DIR  = path to this skill (resolve at runtime)
-WORK_DIR   = ./slides_work              # Working directory (gitignored)
-IMAGES_DIR = ./slides_work/slide_images # Rendered slide images per iteration
+WORK_DIR   = ./.research-work/slides              # Working directory (gitignored)
+IMAGES_DIR = ./.research-work/slides/slide_images # Rendered slide images per iteration
 ```
 
 ## Dependencies
@@ -40,8 +49,8 @@ command -v pdftoppm || echo "WARN: install poppler (brew install poppler)"
 # Optional icons: npm install -g react-icons react react-dom sharp
 ```
 
-Template Mode also requires the `document-skills:pptx` skill (provides
-`scripts/office/{unpack,pack}.py`, `scripts/clean.py`, `scripts/thumbnail.py`).
+Template Mode also requires the `available presentations` skill (provides
+`scripts/office/{unpack,pack}.py`, the installed presentation cleanup workflow, the installed presentation preview workflow).
 See [Template Mode](#template-mode-slides-template).
 
 ---
@@ -66,7 +75,7 @@ Spawn the actor as a subagent. Do NOT write pptxgenjs code inline.
 
 ```
 Task: [slides:actor] Generate slides
-model: "opus"
+model: "session-default"
 subagent_type: "general-purpose"
 
 Instructions:
@@ -91,21 +100,21 @@ returns the output path.
 Initialize:
 
 ```bash
-export SLIDES_WORK_DIR="./slides_work"
-./slides/scripts/qa_loop.sh init 5   # max 5 iterations
+export SLIDES_WORK_DIR="./.research-work/slides"
+bash "$SKILL_DIR/scripts/qa_loop.sh" init 5   # max 5 iterations
 ```
 
 **Each iteration:**
 
 1. **Render** — convert pptx to slide images:
    ```bash
-   ./slides/scripts/qa_loop.sh render <output.pptx>
+   bash "$SKILL_DIR/scripts/qa_loop.sh" render <output.pptx>
    ```
 
 2. **Critique** — spawn the critic as a fresh-eyes subagent (no prior context):
    ```
    Task: [slides:critic] Visual QA inspection
-   model: "sonnet"
+   model: "session-default"
    subagent_type: "general-purpose"
 
    Instructions:
@@ -117,7 +126,7 @@ export SLIDES_WORK_DIR="./slides_work"
 
 3. **Record**:
    ```bash
-   ./slides/scripts/qa_loop.sh next <total_issues>
+   bash "$SKILL_DIR/scripts/qa_loop.sh" next <total_issues>
    ```
 
 4. **Check stopping** from the JSON output:
@@ -130,7 +139,7 @@ export SLIDES_WORK_DIR="./slides_work"
    the script inline.
    ```
    Task: [slides:actor] Fix slides per critic feedback
-   model: "opus"
+   model: "session-default"
    subagent_type: "general-purpose"
 
    Instructions:
@@ -160,19 +169,7 @@ confirms.
 
 ## Template Mode (`/slides template`)
 
-When building from an existing pptx template, the actor needs scripts from the
-`document-skills:pptx` skill. Verify it is installed:
-
-```bash
-PPTX_SKILL_DIR="$(find ~/.claude/plugins/cache/anthropic-agent-skills -type d -name pptx -path '*/skills/pptx' 2>/dev/null | head -1)"
-[ -n "$PPTX_SKILL_DIR" ] || echo "ERROR: install document-skills:pptx first"
-```
-
-Pass `PPTX_SKILL_DIR` to the actor in the Task context. The actor uses
-`$PPTX_SKILL_DIR/scripts/thumbnail.py` to map the template, then edits via
-`scripts/office/unpack.py` -> Edit slide XML -> `scripts/clean.py` ->
-`scripts/office/pack.py ... --original template.pptx`. Then run the QA loop
-(Phase 3) on the output, same as from-scratch mode.
+When building from an existing PPTX template, read the available `presentations` skill and follow its template editing, rendering, and verification workflow. Inspect the installed skill catalog to resolve its actual location; do not assume scripts from another platform exist. If no compatible presentation authoring tool is available, report that dependency and preserve the template.
 
 ---
 

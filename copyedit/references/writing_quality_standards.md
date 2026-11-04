@@ -1,14 +1,16 @@
+<!-- Codex adaptation: role blocks and model labels below are task descriptions, not API syntax. Inherit the session model. Read paths explicitly relative to the owning skill. Translate any illustrative question schema into the actual available tool: request_user_input_async uses {questions:[{title,options:[string]}]}; otherwise ask concise chat questions. Use existing answers and authorization before asking. -->
+
 # Writing Quality Standards
 
 Copyedit's rule registry. All editing tasks read this file.
 
 This file is **copyedit's rule registry**: it assigns stable rule IDs (`R-EMDASH`, `R-COLON`, `R-HEDGE`, `R-TRANSITION`, etc.), priority tags, severity tiers, and enforcement metadata (`auto-fix` | `block` | `flag` | `info`) used by surface_critic, the task prompts, SKILL.md, and the wrapup gate to operationalize each rule in the copyedit pipeline.
 
-The **canonical prose definitions** of the underlying writing rules live in `writing_standards/economics_writing.md`, with the AI-tell catalog in `writing_standards/ai_detection_rules.md` and the vocabulary lists in `writing_standards/vocabulary_ban_list.md`. This file imports those rules and operationalizes them for copyedit. When a rule's substance is unclear (what counts as a hedge, why throat-clearing is bad, how mechanism clarity is defined), consult `writing_standards/`. When you need to know how copyedit flags, blocks, or auto-fixes a violation, consult this file.
+The **canonical prose definitions** of the underlying writing rules live in `writing-standards/economics_writing.md`, with the AI-tell catalog in `writing-standards/ai_detection_rules.md` and the vocabulary lists in `writing-standards/vocabulary_ban_list.md`. This file imports those rules and operationalizes them for copyedit. When a rule's substance is unclear (what counts as a hedge, why throat-clearing is bad, how mechanism clarity is defined), consult `writing-standards/`. When you need to know how copyedit flags, blocks, or auto-fixes a violation, consult this file.
 
-When a rule's IDs, severity, or enforcement behavior needs to change, edit this file. When the underlying writing principle itself needs to change, edit `writing_standards/economics_writing.md` (and reflect any registry consequences here).
+When a rule's IDs, severity, or enforcement behavior needs to change, edit this file. When the underlying writing principle itself needs to change, edit `writing-standards/economics_writing.md` (and reflect any registry consequences here).
 
-The author's diagnostic-stance layer lives in `writing_standards/voice_spec.md` (lead with the verdict, commit the sign, the prior is a foil). It is **reference guidance, not part of this registry** — the `writing_quality` task reads it to judge paragraph-level stance, but it generates no `R-*` IDs and triggers no auto-fix or block. Surgical surface rules cannot manufacture assertiveness; voice_spec informs judgment, not enforcement.
+The author's diagnostic-stance layer lives in `writing-standards/voice_spec.md` (lead with the verdict, commit the sign, the prior is a foil). It is **reference guidance, not part of this registry** — the `writing_quality` task reads it to judge paragraph-level stance, but it generates no `R-*` IDs and triggers no auto-fix or block. Surgical surface rules cannot manufacture assertiveness; voice_spec informs judgment, not enforcement.
 
 ---
 
@@ -316,15 +318,15 @@ These 9 contrasts distinguish LLM prose habits from the author's natural voice. 
 
 ### 10. Grammatical-Shape Tells
 
-Three tells that survive a word-level ban, because the writer can swap the banned word and keep the shape. Full definitions in `writing_standards/ai_detection_rules.md` § Part B.
+Three tells that survive a word-level ban, because the writer can swap the banned word and keep the shape. Full definitions in `writing-standards/ai_detection_rules.md` § Part B.
 
 **Participial tack-ons** (`R-PARTICIPLE`). A present-participle clause bolted onto a finished sentence to assert significance it has not earned ("..., underscoring the importance of credit constraints"). Test: does the clause add a fact, or only praise the fact already stated? Trailing participles that state a result ("..., leaving employment unchanged") are fine.
 **Copula avoidance** (`R-COPULA`). *serves as, stands as, represents a, constitutes a, functions as, features, boasts* where *is*/*are*/*has* would do. Technical "represents" (a parameter represents a marginal effect) is exempt.
-**Vague attribution** (no rule ID — detection only). *experts argue, several studies suggest, a growing literature, prior work suggests* standing where a citation belongs. Claude inventing a citation is already blocked by `R-NEW-CLAIMS`; this tell describes the author's manuscript, so it is flagged by judgment under Part D, not by a surface rule.
+**Vague attribution** (no rule ID — detection only). *experts argue, several studies suggest, a growing literature, prior work suggests* standing where a citation belongs. Codex inventing a citation is already blocked by `R-NEW-CLAIMS`; this tell describes the author's manuscript, so it is flagged by judgment under Part D, not by a surface rule.
 
 ### 11. Flagging Discipline (False Positives)
 
-**Before flagging any tell in the author's text, read `writing_standards/ai_detection_rules.md` § Part D.**
+**Before flagging any tell in the author's text, read `writing-standards/ai_detection_rules.md` § Part D.**
 
 Tells are evidence in clusters, not in isolation. One em-dash, one *however*, one colon means nothing; the same colon is Low in an otherwise clean paragraph and High in one already carrying two other tells. Polish, formal vocabulary, isolated transitions, dry prose, and terms of art are **not** tells on their own. Never rewrite a watched phrase inside a quotation, title, or example where the phrase is discussed rather than used.
 
@@ -443,7 +445,7 @@ See Principle 8. Exception: one thanks-opener is allowed at the very top of a re
 
 **Priority:** high | **Enforcement:** block | **Context:** apply, proposal
 
-A noun cast as a backdrop or benchmark with a clause happening *against* it → rewrite. Full definition in `writing_standards/ai_detection_rules.md` § "Against Which" Framing.
+A noun cast as a backdrop or benchmark with a clause happening *against* it → rewrite. Full definition in `writing-standards/ai_detection_rules.md` § "Against Which" Framing.
 
 **Shape:** `X is the [Y] against which [clause]` / `the search costs against which it prices` / `the backdrop|baseline|benchmark|environment against which...` / `Against this backdrop,`.
 
@@ -457,7 +459,7 @@ A noun cast as a backdrop or benchmark with a clause happening *against* it → 
 
 **Priority:** high | **Enforcement:** block | **Context:** apply, proposal
 
-A sentence that names a difficulty, insight, or tension without stating the underlying fact → rewrite. Full definition in `writing_standards/ai_detection_rules.md` § Pseudo-Aphoristic Clefts / Teaser Theses.
+A sentence that names a difficulty, insight, or tension without stating the underlying fact → rewrite. Full definition in `writing-standards/ai_detection_rules.md` § Pseudo-Aphoristic Clefts / Teaser Theses.
 
 **Shape:** `The [gravity noun] is what [vague relative clause]` / `What makes this hard is...` / `The key insight is that...` / `The tension is between X and Y` when X and Y arrive only in the next sentence. Gravity nouns: *difficulty, challenge, tension, insight, point, problem, key, heart, central X*.
 
@@ -508,7 +510,7 @@ Related: R-THROAT-CLEAR (vapid openers), R-PARTICIPLE (trailing clauses that pra
 
 Do not introduce multi-word compound nouns as private labels ("floor bank," "low-slack banks," "near-constraint sample," "tax-price shock"), hyphenated or not. **Remedy:** replace with a plain descriptive phrase. An in-sentence definition is **not** sufficient — if the reader needs a gloss, write the gloss.
 
-**Exception:** canonical terms of art in the published literature ("fixed effects," "capital requirement," "shadow value," "tax shield," assumption names). **Test:** would a referee recognize the phrase without this paper's glossary? If not, replace. When unsure, flag — do not rewrite. See `writing_standards/vocabulary_ban_list.md` § Compound Nouns.
+**Exception:** canonical terms of art in the published literature ("fixed effects," "capital requirement," "shadow value," "tax shield," assumption names). **Test:** would a referee recognize the phrase without this paper's glossary? If not, replace. When unsure, flag — do not rewrite. See `writing-standards/vocabulary_ban_list.md` § Compound Nouns.
 
 ---
 
@@ -541,7 +543,7 @@ A noun phrase that stacks 3+ nouns/modifiers ("reward response decomposition"), 
 | a cohort spending-weighted sum is a revenue-weighted moment | summing over merchants with cohort spending weights is the same as a revenue-weighted average |
 | spending-share envelope formula | the envelope formula in spending shares |
 
-**Leave intact:** income semi-elasticities, dominant diagonal, assumption names. See surface_critic P2 and the canonical principle in `writing_standards/vocabulary_ban_list.md` § Compound Nouns. Unstacking is exempt from the R-LENGTH-DELTA word-count cap (clause d).
+**Leave intact:** income semi-elasticities, dominant diagonal, assumption names. See surface_critic P2 and the canonical principle in `writing-standards/vocabulary_ban_list.md` § Compound Nouns. Unstacking is exempt from the R-LENGTH-DELTA word-count cap (clause d).
 
 ---
 
@@ -750,7 +752,7 @@ These sound rhetorically clever but are overused by AI. Replace with direct stat
 - "What makes this hard is..."
 - "The tension is between X and Y." (when X and Y are then explained next)
 
-Names a difficulty/insight without stating the fact. Looks like a claim; is a trailer. Cut and lead with the concrete fact; if the paragraph still feels wrong, restructure rather than inventing a different teaser. Full definition in `writing_standards/ai_detection_rules.md`.
+Names a difficulty/insight without stating the fact. Looks like a claim; is a trailer. Cut and lead with the concrete fact; if the paragraph still feels wrong, restructure rather than inventing a different teaser. Full definition in `writing-standards/ai_detection_rules.md`.
 
 **Narrated ordering (meta-commentary subtype):**
 - "I take them in that order." / "I take these in order of severity." / "So much for X; now Y."
@@ -911,7 +913,7 @@ Tokenize the original and the rewrite. Tokens of interest: numerals, capitalized
 
 ### Part C: Argument Tells
 
-Quick-flag pass: identifies rhetorical patterns that look LLM-typical. Definitive paragraph-level assessment is handled by the `writing_quality` task (Sonnet). Flag patterns here; defer judgment there.
+Quick-flag pass: identifies rhetorical patterns that look LLM-typical. Definitive paragraph-level assessment is handled by the `writing_quality` task (session-default). Flag patterns here; defer judgment there.
 
 **Results-First Openings (no tension):**
 - Paragraphs or sections that announce the result and then explain it, instead of building curiosity

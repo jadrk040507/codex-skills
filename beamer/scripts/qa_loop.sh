@@ -4,7 +4,7 @@
 
 set -euo pipefail
 
-WORK_DIR="${BEAMER_WORK_DIR:-./beamer_work}"
+WORK_DIR="${BEAMER_WORK_DIR:-./.research-work/beamer}"
 STATE_FILE="$WORK_DIR/qa_state.json"
 IMAGES_DIR="$WORK_DIR/slide_images"
 STAGNATION_THRESHOLD=2  # stop if same issue count for this many consecutive iterations

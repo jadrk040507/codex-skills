@@ -1,7 +1,20 @@
 ---
 name: prove-loop
-description: Iterative micro-theory proof writing with an actor-critic loop. At the start of each invocation, asks the user for a precise theorem statement, an optional rambly draft, and a critic persona (math-strict referee, econ-intuition, hostile theorist, generous mentor, or custom). The actor writes a structured LaTeX proof following the canonical layout (environment, assumptions, lemmas, theorem, proof); a fresh-eyes critic grades it against the statement, the structure rules, and an envelope-theorem rubric; iterate until clean, stagnant, or max iterations. Output is a compilable .tex file. Only activate when the user explicitly invokes '/prove-loop'.
+description: Use when explicitly requesting iterative LaTeX proof drafting and review
+  against a precise theorem statement.
 ---
+
+## Codex runtime contract
+
+Invoke with `$prove-loop` followed by the task. Slash examples below are conversational aliases, not registered Codex commands. Existing user authorization takes precedence over extra confirmation steps in historical work packets.
+
+
+Resolve `SKILL_DIR` from this SKILL.md location. Relative prompt, reference, asset, and script paths are relative to that directory; read them explicitly with the available file tool. Resolve sibling skills from the same installation root, with `$CODEX_HOME/skills` or `~/.codex/skills` as a fallback. `@path` below means read that file, not special tool syntax.
+
+Use the current session model. Task/Agent role blocks below describe work packets, not literal API calls; use available Codex subagent tools with inherited model only when delegation is available and authorized. This runtime contract takes precedence over historical packet tool schemas and orchestrator-only role restrictions. Otherwise execute phases sequentially and disclose that self-review lacks an independent critic. Ask only for inputs missing from the current request; use the available question tool or chat. Never invoke an unavailable named tool. Existing authorization governs requested edits.
+
+Run scripts from the user's project, never from installed skill code. Keep generated state in the project's `.research-work/` or the documented override directory. Do not change installed prompts or preferences during research; record proposed improvements in project notes and update the maintained source in a separate skill-maintenance task. Preserve user facts, citations, mathematical qualifications, and explicit project instructions.
+
 
 # prove-loop
 
@@ -34,7 +47,7 @@ theorem environments defined, so the file compiles standalone.
 
 ```
 SKILL_DIR   = path to this skill (resolve at runtime)
-CURRENT_DIR = ./prove-loop/current        # working area (gitignored via rsync exclude)
+CURRENT_DIR = ./.research-work/prove-loop/current        # working area (gitignored via rsync exclude)
 STATE_FILE  = $CURRENT_DIR/state.json
 SEED_FILE   = $CURRENT_DIR/seed.tex       # statement + optional rambly draft
 ITER_DIR    = $CURRENT_DIR/iter_{N}/      # per-iteration text.tex + critique.md
@@ -49,7 +62,7 @@ FINAL       = $CURRENT_DIR/final.tex      # produced by loop.sh finalize
 
 ### Phase 1 — Startup (ask the user)
 
-Read `@prompts/startup.md` and follow it. Use **AskUserQuestion** for each
+Read `@prompts/startup.md` and follow it. Use **request_user_input_async (or a concise chat question)** for each
 of: theorem statement, optional draft path, persona, max iterations. After
 confirmation:
 
@@ -73,10 +86,10 @@ confirmation:
 
 Repeat until `loop.sh status` reports `should_stop: true`:
 
-1. **Actor** (Opus subagent, fresh context):
+1. **Actor** (session-default subagent, fresh context):
    ```
    Task: [prove-loop:actor] Write/rewrite iter_{N}
-   model: "opus"
+   model: "session-default"
    subagent_type: "general-purpose"
 
    Instructions:
@@ -94,10 +107,10 @@ Repeat until `loop.sh status` reports `should_stop: true`:
    Return: {iter, bytes, declined_flags, lemmas}
    ```
 
-2. **Critic** (Sonnet subagent, fresh context — never sees actor prompt):
+2. **Critic** (session-default subagent, fresh context — never sees actor prompt):
    ```
    Task: [prove-loop:critic] Critique iter_{N}
-   model: "sonnet"
+   model: "session-default"
    subagent_type: "general-purpose"
 
    Instructions:
@@ -181,10 +194,10 @@ Deletes `current/` so the next invocation starts fresh.
 
 ## Model choice
 
-- **Actor: Opus.** Writing a structured proof while preserving the
+- **Actor: session-default.** Writing a structured proof while preserving the
   user's intended argument is the hard step. Matches `write-loop`.
-- **Critic: Sonnet.** Rubric-bound evaluation against the structure rules
-  and the envelope checklist is well within Sonnet's range, and critic
+- **Critic: session-default.** Rubric-bound evaluation against the structure rules
+  and the envelope checklist is well within session-default's range, and critic
   independence from actor is preserved. Matches `slides`/`write-loop`.
 
 ---

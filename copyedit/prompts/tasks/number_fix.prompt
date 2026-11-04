@@ -1,6 +1,8 @@
+<!-- Codex adaptation: role blocks and model labels below are task descriptions, not API syntax. Inherit the session model. Read paths explicitly relative to the owning skill. Translate any illustrative question schema into the actual available tool: request_user_input_async uses {questions:[{title,options:[string]}]}; otherwise ask concise chat questions. Use existing answers and authorization before asking. -->
+
 # Task: Number Fixer
 
-**Model:** Sonnet (needs reasoning to match table values to prose)
+**Model:** session-default (needs reasoning to match table values to prose)
 
 **Purpose:** Keep hard-coded numbers in LaTeX prose current after a data pipeline reruns.
 
@@ -287,4 +289,4 @@ Look for `\multicolumn` commands or header rows above the first data row. Record
 
 This task does NOT run automatically as part of `review` or `full` — it is opt-in only, since it requires the user's data pipeline output to be current.
 
-Both Mode A and Mode B run in a Sonnet subagent (no helper scripts). In Mode B, process **`part: se`** annotations separately from **`part: estimate`** on the same line.
+Both Mode A and Mode B run in a session-default subagent (no helper scripts). In Mode B, process **`part: se`** annotations separately from **`part: estimate`** on the same line.

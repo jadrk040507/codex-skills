@@ -1,10 +1,12 @@
+<!-- Codex adaptation: role blocks and model labels below are task descriptions, not API syntax. Inherit the session model. Read paths explicitly relative to the owning skill. Translate any illustrative question schema into the actual available tool: request_user_input_async uses {questions:[{title,options:[string]}]}; otherwise ask concise chat questions. Use existing answers and authorization before asking. -->
+
 # Write-loop startup
 
 The orchestrator runs this once per invocation, before creating any state file.
 
 ## What to collect
 
-Use **AskUserQuestion** to gather four inputs (in order). Keep prompts tight —
+Use **request_user_input_async (or a concise chat question)** to gather four inputs (in order). Keep prompts tight —
 the user has already named a target file by invocation argument (or it was
 inferred from the most recent mention). Confirm it in question 3.
 
@@ -31,7 +33,7 @@ Multi-choice with a fallback free-text option:
 - **McCloskey-strict** — economic writing virtues: mechanism first, motivation first, one point per paragraph, no throat-clearing.
 - **Generous mentor** — preserves voice; suggests rather than demands; rationale-first.
 - **Hostile referee** — adversarial, looking for weakness; asks what could derail this at review.
-- **Diagnostic voice** — enforces the author's stance (`writing_standards/voice_spec.md`): verdict-first paragraphs, claim split from mechanism, committed sign with only magnitude hedged, prior view as a foil.
+- **Diagnostic voice** — enforces the author's stance (`writing-standards/voice_spec.md`): verdict-first paragraphs, claim split from mechanism, committed sign with only magnitude hedged, prior view as a foil.
 - **Custom** — free-text personality sketch (e.g. "a tired journal editor who has read 30 of these this week").
 
 Store the chosen label in `state.json#persona`. If Custom, store the user's free text.
@@ -57,7 +59,7 @@ uncertain, do not ask further — use the default.
 ## After collection
 
 1. Echo back the resolved settings as a compact table and ask for confirmation
-   (AskUserQuestion, yes/no). Do not skip this — it is the last chance to
+   (request_user_input_async (or a concise chat question), yes/no). Do not skip this — it is the last chance to
    correct a misread of goal or persona.
 2. On confirmation, run:
    ```bash

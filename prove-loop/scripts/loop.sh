@@ -22,9 +22,9 @@ set -e
 if [ -n "${PROVE_LOOP_WORK_DIR:-}" ]; then
     CURRENT_DIR="$PROVE_LOOP_WORK_DIR"
 elif PROJECT_ROOT="$(git rev-parse --show-toplevel 2>/dev/null)"; then
-    CURRENT_DIR="$PROJECT_ROOT/prove-loop/current"
+    CURRENT_DIR="$PROJECT_ROOT/.research-work/prove-loop/current"
 else
-    CURRENT_DIR="$(pwd)/prove-loop/current"
+    CURRENT_DIR="$(pwd)/.research-work/prove-loop/current"
 fi
 STATE_FILE="$CURRENT_DIR/state.json"
 
@@ -88,7 +88,10 @@ case "${1:-status}" in
   "started_at": "$STARTED"
 }
 EOF
-        echo "{\"initialized\": true, \"max_iterations\": $MAX_ITER, \"iter0_dir\": \"$ITER0\"}"
+        python3 - "$MAX_ITER" "$ITER0" <<'PYJSON'
+import json, sys
+print(json.dumps(dict(initialized=True, max_iterations=int(sys.argv[1]), iter0_dir=sys.argv[2])))
+PYJSON
         ;;
 
     status)
@@ -224,7 +227,10 @@ EOF
             echo '{"error": "No iteration text found to finalize"}'; exit 1
         fi
         cp "$LAST_TEXT" "$CURRENT_DIR/final.tex"
-        echo "{\"finalized\": true, \"final\": \"$CURRENT_DIR/final.tex\", \"source_iter\": $ITERATION}"
+        python3 - "$CURRENT_DIR/final.tex" "$ITERATION" <<'PYJSON'
+import json, sys
+print(json.dumps(dict(finalized=True, final=sys.argv[1], source_iter=int(sys.argv[2]))))
+PYJSON
         ;;
 
     *)

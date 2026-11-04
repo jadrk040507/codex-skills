@@ -1,3 +1,5 @@
+<!-- Codex adaptation: role blocks and model labels below are task descriptions, not API syntax. Inherit the session model. Read paths explicitly relative to the owning skill. Translate any illustrative question schema into the actual available tool: request_user_input_async uses {questions:[{title,options:[string]}]}; otherwise ask concise chat questions. Use existing answers and authorization before asking. -->
+
 # Fix-Theme Mode
 
 `/revisions fix-theme <theme> [instructions...]` is a **standalone mode** for making targeted, cross-cutting edits on a single thematic point across the manuscript and response document. It does not require or trigger the full pipeline.
@@ -15,7 +17,7 @@ Use this mode when the user wants to:
 - `<theme>`: The thematic point to fix (e.g., "substitution assumption")
 - `[instructions...]`: User's direction for the edit (e.g., "lead with what the model does, then defend it")
 
-If no config exists, use AskUserQuestion to collect file paths.
+If no config exists, use request_user_input_async (or a concise chat question) to collect file paths.
 
 ## Phase Protocol
 
@@ -26,7 +28,7 @@ When the invocation argument starts with `fix-theme`, the orchestrator MUST:
 
 ```
 Task: [revisions:fix-theme] Fix theme: {theme}
-model: "opus"
+model: "session-default"
 subagent_type: "general-purpose"
 
 Instructions:

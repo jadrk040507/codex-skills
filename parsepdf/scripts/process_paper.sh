@@ -1,8 +1,8 @@
 #!/bin/bash
-# process_paper.sh - Main orchestrator script for Claude Code
+# process_paper.sh - Main orchestrator script for Codex
 # Usage: ./process_paper.sh [--keep-cache] <path_to_pdf>
 
-set -e
+set -euo pipefail
 
 # Color codes for output
 RED='\033[0;31m'
@@ -46,7 +46,7 @@ check_dependencies() {
 # Parse arguments
 KEEP_CACHE=false
 
-while [[ "$1" == --* ]]; do
+while [[ "${1:-}" == -* ]]; do
     case "$1" in
         --keep-cache)
             KEEP_CACHE=true
@@ -65,7 +65,7 @@ while [[ "$1" == --* ]]; do
 done
 
 # Configuration
-PDF_FILE="$1"
+PDF_FILE="${1:-}"
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 
 # Validate input
@@ -85,8 +85,8 @@ check_dependencies
 
 BASE_NAME=$(basename "$PDF_FILE" .pdf)
 PDF_DIR="$(cd "$(dirname "$PDF_FILE")" && pwd)"
-CACHE_DIR="$(pwd)/parsepdf/cache/$BASE_NAME"
-OUTPUT_DIR="$(pwd)/parsepdf/output"
+CACHE_DIR="${PARSEPDF_WORK_DIR:-$(pwd)/.research-work/parsepdf}/cache/$BASE_NAME"
+OUTPUT_DIR="${PARSEPDF_WORK_DIR:-$(pwd)/.research-work/parsepdf}/output"
 
 # Clear cache by default
 if [ "$KEEP_CACHE" = false ] && [ -d "$CACHE_DIR" ]; then
@@ -118,10 +118,10 @@ for page in "$CACHE_DIR/pages"/page_*.pdf; do
     PAGE_NUM=$(basename "$page" .pdf | sed 's/page_//')
 
     # Regular text extraction
-    pdftotext "$page" "$CACHE_DIR/text/page_$PAGE_NUM.txt" 2>/dev/null || true
+    pdftotext "$page" "$CACHE_DIR/text/page_$PAGE_NUM.txt" 2>/dev/null
 
     # Layout-preserved extraction (for tables)
-    pdftotext -layout "$page" "$CACHE_DIR/layout/page_$PAGE_NUM.txt" 2>/dev/null || true
+    pdftotext -layout "$page" "$CACHE_DIR/layout/page_$PAGE_NUM.txt" 2>/dev/null
 
     PAGE_COUNT=$((PAGE_COUNT + 1))
     if [ $((PAGE_COUNT % 10)) -eq 0 ]; then
@@ -135,7 +135,7 @@ echo -e "${BLUE}Extracting tables with pdfplumber...${NC}"
 mkdir -p "$CACHE_DIR/tables"
 
 if command -v python3 >/dev/null 2>&1; then
-    # Try running the script - it will auto-install pdfplumber if missing
+    # Optional table extraction; missing dependencies never trigger installation.
     if python3 "$SCRIPT_DIR/extract_tables.py" \
         --input "$PDF_FILE" \
         --output-dir "$CACHE_DIR/tables" 2>/dev/null; then
@@ -153,8 +153,9 @@ echo -e "${BLUE}Preparing document for structure analysis...${NC}"
 find "$CACHE_DIR/text" -name "page_*.txt" -print0 | sort -zV | xargs -0 cat | \
     sed -E '/^[0-9]{1,3}$/d' | \
     cat -s > "$CACHE_DIR/full_text.txt"
-cp "$CACHE_DIR/full_text.txt" "$PDF_DIR/${BASE_NAME}_full_text.txt"
-echo -e "${GREEN}   Text file saved to: $PDF_DIR/${BASE_NAME}_full_text.txt${NC}"
+mkdir -p "$OUTPUT_DIR"
+cp "$CACHE_DIR/full_text.txt" "$OUTPUT_DIR/${BASE_NAME}_full_text.txt"
+echo -e "${GREEN}   Text file saved to: $OUTPUT_DIR/${BASE_NAME}_full_text.txt${NC}"
 
 # Step 4b: Build the deterministic header inventory.
 #
@@ -164,8 +165,8 @@ echo -e "${GREEN}   Text file saved to: $PDF_DIR/${BASE_NAME}_full_text.txt${NC}
 # into a single 27-page "section" that the text cleaner then summarised, silently
 # discarding Appendices G and H.
 echo -e "${BLUE}Building deterministic header inventory...${NC}"
-if [ -x "$SCRIPT_DIR/extract_headers.sh" ]; then
-    "$SCRIPT_DIR/extract_headers.sh" "$CACHE_DIR" || true
+if [ -f "$SCRIPT_DIR/extract_headers.sh" ]; then
+    bash "$SCRIPT_DIR/extract_headers.sh" "$CACHE_DIR"
     HEADER_COUNT=$(( $(wc -l < "$CACHE_DIR/headers.tsv" 2>/dev/null || echo 1) - 1 ))
     echo -e "${GREEN}   $HEADER_COUNT headers found -> $CACHE_DIR/headers.tsv${NC}"
     if [ "$HEADER_COUNT" -lt 3 ]; then
@@ -261,20 +262,18 @@ echo -e "${GREEN}   Segmentation task created at: $SEGMENT_TASK${NC}"
 
 # Step 6: Create a configuration file for next steps
 CONFIG_FILE="$CACHE_DIR/config.json"
-cat > "$CONFIG_FILE" << JSON_EOF
-{
-  "pdf_file": "$PDF_FILE",
-  "base_name": "$BASE_NAME",
-  "total_pages": $TOTAL_PAGES,
-  "cache_dir": "$CACHE_DIR",
-  "output_dir": "$OUTPUT_DIR",
-  "visual_interpretation": {
-    "figures": "always",
-    "tables": "always"
-  },
-  "timestamp": "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-}
-JSON_EOF
+python3 - "$CONFIG_FILE" "$PDF_FILE" "$BASE_NAME" "$TOTAL_PAGES" "$CACHE_DIR" "$OUTPUT_DIR" <<'PYJSON'
+import json, sys
+from datetime import datetime, timezone
+from pathlib import Path
+config, pdf, name, pages, cache, output = sys.argv[1:]
+Path(config).write_text(json.dumps({
+    "pdf_file": pdf, "base_name": name, "total_pages": int(pages),
+    "cache_dir": cache, "output_dir": output,
+    "visual_interpretation": {"figures": "always", "tables": "always"},
+    "timestamp": datetime.now(timezone.utc).isoformat()
+}, indent=2) + "\n")
+PYJSON
 
 echo -e "${GREEN}   Configuration saved${NC}"
 
@@ -286,9 +285,9 @@ echo -e "${BLUE}===================================${NC}"
 echo ""
 echo "Next steps:"
 echo "1. Review: $SEGMENT_TASK"
-echo "2. Run segmentation with Claude Code using prompts/segment.md"
+echo "2. Run segmentation with Codex using assets/tasks/segment.md"
 echo "3. Use the structure output to process remaining components"
 echo ""
-echo "Text output: $PDF_DIR/${BASE_NAME}_full_text.txt"
+echo "Text output: $OUTPUT_DIR/${BASE_NAME}_full_text.txt"
 echo "Cache directory: $CACHE_DIR/"
 echo ""

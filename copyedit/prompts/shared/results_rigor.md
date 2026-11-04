@@ -1,3 +1,5 @@
+<!-- Codex adaptation: role blocks and model labels below are task descriptions, not API syntax. Inherit the session model. Read paths explicitly relative to the owning skill. Translate any illustrative question schema into the actual available tool: request_user_input_async uses {questions:[{title,options:[string]}]}; otherwise ask concise chat questions. Use existing answers and authorization before asking. -->
+
 # Results Rigor (rewrite and task_edit)
 
 Applies when the target paragraph reports results, estimates, or model findings and the supporting material (tables, macro values, neighboring paragraphs, the model section) is available. Read the material before editing.

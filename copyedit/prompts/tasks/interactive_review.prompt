@@ -1,3 +1,5 @@
+<!-- Codex adaptation: role blocks and model labels below are task descriptions, not API syntax. Inherit the session model. Read paths explicitly relative to the owning skill. Translate any illustrative question schema into the actual available tool: request_user_input_async uses {questions:[{title,options:[string]}]}; otherwise ask concise chat questions. Use existing answers and authorization before asking. -->
+
 # Task: Interactive Edit Review
 
 **Purpose:** Walk through a checklist of suggested edits interactively, letting the user accept or reject each one.
@@ -71,7 +73,7 @@ Count how many remaining edits share each category.
 
 **CRITICAL: Do NOT apply any edits during this step. Only collect user decisions. All file modifications happen in Step 4 after the entire review is complete.**
 
-For each unchecked edit, present to user via `AskUserQuestion`:
+For each unchecked edit, present to user via `request_user_input_async (or a concise chat question)`:
 
 **Question format:**
 ```
@@ -172,16 +174,16 @@ Updated: notes/[input_file].md with status markers.
 
 ## Model Routing
 
-**Model:** Haiku (simple parsing and coordination)
+**Model:** session-default (simple parsing and coordination)
 
-The interactive loop uses AskUserQuestion which handles user interaction. The actual file editing at the end uses standard Edit tool.
+The interactive loop uses request_user_input_async (or a concise chat question) which handles user interaction. The actual file editing at the end uses standard Edit tool.
 
 ---
 
 ## Quality Control
 
 **CRITICAL - Batching requirement:**
-- [ ] **NO Edit tool calls during Step 3** - only AskUserQuestion
+- [ ] **NO Edit tool calls during Step 3** - only request_user_input_async (or a concise chat question)
 - [ ] **ALL Edit tool calls happen in Step 4** - after all questions answered
 
 **Checkbox handling:**

@@ -1,3 +1,5 @@
+<!-- Codex adaptation: role blocks and model labels below are task descriptions, not API syntax. Inherit the session model. Read paths explicitly relative to the owning skill. Translate any illustrative question schema into the actual available tool: request_user_input_async uses {questions:[{title,options:[string]}]}; otherwise ask concise chat questions. Use existing answers and authorization before asking. -->
+
 # Surface Critic
 
 **Purpose:** Single source of truth for the surface fix and AI tell check. Called from apply-context tasks (fix new/changed text before writing to .tex) and proposal-context tasks (fix proposed revision before writing to notes file).
@@ -6,7 +8,7 @@
 
 ## Authority
 
-Rules are defined in `../../../references/writing_quality_standards.md`. The standards file is authoritative; this critic does not restate rule bodies.
+Rules are defined in `references/writing_quality_standards.md`. The standards file is authoritative; this critic does not restate rule bodies.
 
 **On invocation, consult the Rule Index in `writing_quality_standards.md`.** Apply every rule with `Enforcement: auto-fix` or `block` whose `Context` includes the current invocation context (apply, proposal, or rationale). Rules with `Enforcement: flag` are surfaced for human review without auto-modification. Rules with `Enforcement: info` (e.g., R-RAP, R-TRIANGULAR) inform the Self-Critic Pass but are not gate-blocking on their own.
 

@@ -1,3 +1,5 @@
+<!-- Codex adaptation: role blocks and model labels below are task descriptions, not API syntax. Inherit the session model. Read paths explicitly relative to the owning skill. Translate any illustrative question schema into the actual available tool: request_user_input_async uses {questions:[{title,options:[string]}]}; otherwise ask concise chat questions. Use existing answers and authorization before asking. -->
+
 # pptxgenjs Critical Rules
 
 Hard-won rules for generating slides with pptxgenjs without corrupting the
@@ -28,5 +30,5 @@ produce a `.pptx` that PowerPoint refuses to open.
 
 ## Reference
 
-See the bundled document-skills:pptx skill for the canonical pptxgenjs
+See the bundled available presentations skill for the canonical pptxgenjs
 reference (`pptxgenjs.md`) — that file has fuller API coverage.

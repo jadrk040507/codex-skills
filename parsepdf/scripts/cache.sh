@@ -11,7 +11,7 @@ YELLOW='\033[1;33m'
 BLUE='\033[0;34m'
 NC='\033[0m' # No Color
 
-CACHE_DIR="$(pwd)/parsepdf/cache"
+CACHE_DIR="${PARSEPDF_WORK_DIR:-$(pwd)/.research-work/parsepdf}/cache"
 
 show_help() {
     echo "Usage: $0 <command> [paper_name]"
@@ -112,10 +112,10 @@ cmd_clear() {
 # Main
 case "${1:-}" in
     status)
-        cmd_status "$2"
+        cmd_status "${2:-}"
         ;;
     clear)
-        cmd_clear "$2"
+        cmd_clear "${2:-}"
         ;;
     --help|-h|help)
         show_help

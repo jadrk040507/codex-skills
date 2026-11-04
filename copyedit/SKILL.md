@@ -1,10 +1,20 @@
 ---
 name: copyedit
-description: |
-  Comprehensive copyediting for text documents (md, tex, txt). Reviews grammar,
-  AI patterns, word choice, sentence structure, flow, and methodology clarity.
-  Only activate when user explicitly invokes '/copyedit'.
+description: Use when reviewing or editing academic Markdown, LaTeX, or plain text
+  for grammar, clarity, structure, flow, and methods exposition.
 ---
+
+## Codex runtime contract
+
+Invoke with `$copyedit` followed by the task. Slash examples below are conversational aliases, not registered Codex commands. Existing user authorization takes precedence over extra confirmation steps in historical work packets.
+
+
+Resolve `SKILL_DIR` from this SKILL.md location. Relative prompt, reference, asset, and script paths are relative to that directory; read them explicitly with the available file tool. Resolve sibling skills from the same installation root, with `$CODEX_HOME/skills` or `~/.codex/skills` as a fallback. `@path` below means read that file, not special tool syntax.
+
+Use the current session model. Task/Agent role blocks below describe work packets, not literal API calls; use available Codex subagent tools with inherited model only when delegation is available and authorized. This runtime contract takes precedence over historical packet tool schemas and orchestrator-only role restrictions. Otherwise execute phases sequentially and disclose that self-review lacks an independent critic. Ask only for inputs missing from the current request; use the available question tool or chat. Never invoke an unavailable named tool. Existing authorization governs requested edits.
+
+Run scripts from the user's project, never from installed skill code. Keep generated state in the project's `.research-work/` or the documented override directory. Do not change installed prompts or preferences during research; record proposed improvements in project notes and update the maintained source in a separate skill-maintenance task. Preserve user facts, citations, mathematical qualifications, and explicit project instructions.
+
 
 # Copyedit Skill
 
@@ -68,11 +78,11 @@ Rewrites a section directly in the orchestrator context. No subagents, no notes 
 /copyedit implement intro.tex "Model"     # Implement within a named section
 ```
 
-Second half of a decoupled workflow: run `review` (or `full`) to **find and propose** (writes `notes/review_digest.md`), then `implement` to **apply with judgment**. Implement runs in the orchestrator (active session model — not a Haiku/Sonnet subagent) so the strongest available model reads the consolidated proposals plus the source and decides what and how to apply: it follows the project voice, honors load-bearing terms, resolves conflicts between overlapping suggestions, adapts proposed wording rather than pasting it, revisits flag-only items, and skips suggestions that do not improve the text. Every changed sentence passes the surface-critic gate before it is written. **Applies directly** — review the result with `git diff`, revert with `git restore <file>`.
+Second half of a decoupled workflow: run `review` (or `full`) to **find and propose** (writes `notes/review_digest.md`), then `implement` to **apply with judgment**. Implement runs in the orchestrator (active session model — not a session-default/session-default subagent) so the strongest available model reads the consolidated proposals plus the source and decides what and how to apply: it follows the project voice, honors load-bearing terms, resolves conflicts between overlapping suggestions, adapts proposed wording rather than pasting it, revisits flag-only items, and skips suggestions that do not improve the text. Every changed sentence passes the surface-critic gate before it is written. **Applies directly** — review the result with `git diff`, revert with `git restore <file>`.
 
 Reads `notes/review_digest.md` (the raw per-task files in `notes/raw/` are a legacy fallback only). If no review has been run, it stops and asks you to run `/copyedit review` first. Does **not** touch grammar from `copy_edits.md` (already auto-applied during review).
 
-**Distinct from `apply`:** `/copyedit apply` (Haiku) mechanically applies only items you pre-marked `[x]`, verbatim. `implement` requires no pre-marking and uses editorial judgment.
+**Distinct from `apply`:** `/copyedit apply` (session-default) mechanically applies only items you pre-marked `[x]`, verbatim. `implement` requires no pre-marking and uses editorial judgment.
 
 ### Single Task
 
@@ -158,7 +168,7 @@ The bootstrap auto-detects hyphenated multi-word phrases appearing 3+ times in s
 | `rewrite` | Direct file edits | Apply 15 writing principles + surface fixes to a specific section. No notes files. |
 | `implement` | Direct file edits + digest markings | Read a prior review's proposals and apply them with editorial judgment (apply/adapt/skip/defer). Active model, not a subagent. Applies directly; review via `git diff`. |
 
-### File-Level Tasks (Parallel, Haiku)
+### File-Level Tasks (Parallel, session-default)
 
 | Task | Output | Description |
 |------|--------|-------------|
@@ -168,7 +178,7 @@ The bootstrap auto-detects hyphenated multi-word phrases appearing 3+ times in s
 | `sentence` | notes/raw/sentence_analysis.md | Length variation, rhythm, S-V-O clarity |
 | `orality` | notes/raw/orality.md | Read-aloud pass: stumbles, ambiguous parallelism, misreadings, noun pile-ups |
 
-### Paper-Level Tasks (Sequential, Sonnet)
+### Paper-Level Tasks (Sequential, session-default)
 
 | Task | Output | Description |
 |------|--------|-------------|
@@ -183,11 +193,11 @@ The bootstrap auto-detects hyphenated multi-word phrases appearing 3+ times in s
 |------|--------|-------------|
 | `flow` | notes/raw/flow_extraction.md | Paragraph skeleton and flow analysis. Kept available for debugging; `relevance` is the actionable version. |
 
-### Number Management (Opt-In, Sonnet)
+### Number Management (Opt-In, session-default)
 
 | Task | Output | Description |
 |------|--------|-------------|
-| `number_fix` | notes/number_fix_report.md | Annotate or refresh hard-coded numbers from scalars/tables (Sonnet; Mode A and B) |
+| `number_fix` | notes/number_fix_report.md | Annotate or refresh hard-coded numbers from scalars/tables (session-default; Mode A and B) |
 
 **Does not run in `review` or `full` — must be invoked explicitly.** Requires data pipeline output to be current.
 
@@ -278,7 +288,7 @@ Read the orchestration instructions from `@prompts/master.prompt` and follow its
 3. **Diagnostic questions** - Determine paper type (A/B/C/D) and file scope
 4. **Task enumeration** - Generate (file, task) pairs
 5. **Output setup** - Initialize `notes/raw/` with headers
-6. **Execute** - Spawn Haiku subagents in parallel for file-level tasks
+6. **Execute** - Spawn session-default subagents in parallel for file-level tasks
 7. **Wrapup** - Run deduplication and summarize findings
 8. **Deliver** - Present results with output file locations
 
@@ -423,7 +433,7 @@ Follows McCloskey and Cochrane writing principles:
 - Clear S-V-O structure
 - Avoid AI-typical patterns (R-EMDASH, R-TRANSITION, smarmy reframing, R-TEASER, R-AGAINST)
 
-The full enforceable rule set with stable IDs lives in `references/writing_quality_standards.md`. Reference for the underlying writing standards: `prompts/economics_writing_prompt.md` (comprehensive guide).
+The full enforceable rule set with stable IDs lives in `references/writing_quality_standards.md`. Reference for the underlying writing standards: `references/phd_paper_writing.txt` (comprehensive guide).
 
 ---
 

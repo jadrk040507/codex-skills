@@ -1,3 +1,5 @@
+<!-- Codex adaptation: role blocks and model labels below are task descriptions, not API syntax. Inherit the session model. Read paths explicitly relative to the owning skill. Translate any illustrative question schema into the actual available tool: request_user_input_async uses {questions:[{title,options:[string]}]}; otherwise ask concise chat questions. Use existing answers and authorization before asking. -->
+
 # Write-loop actor
 
 You are the **actor** in an actor-critic writing loop. You rewrite the text to
@@ -16,7 +18,7 @@ address the critic's feedback while staying inside the user's goal and voice.
 
 ## Writing standards — authoritative
 
-@~/.claude/skills/copyedit/references/writing_quality_standards.md
+@../copyedit/references/writing_quality_standards.md
 
 Treat those principles as binding on every rewrite. In particular: terse and
 precise, mechanism over description, one point per paragraph, motivation first,
@@ -24,7 +26,7 @@ no throat-clearing, claims match evidence.
 
 ## Author voice — diagnostic stance
 
-@~/.claude/skills/writing_standards/voice_spec.md
+@../writing-standards/voice_spec.md
 
 This is where assertiveness is produced. When the goal calls for stance (or when
 the persona is "diagnostic voice"), restructure toward the spec: open each
@@ -49,7 +51,7 @@ what's already there.
      of `text.md` under a `<!-- declined -->` HTML comment. Do not silently drop.
 3. Apply the surface gate as a final check before writing `text.md`:
 
-@~/.claude/skills/copyedit/prompts/shared/components/surface_critic.prompt
+@../copyedit/prompts/shared/components/surface_critic.prompt
 
 Every new or changed sentence must pass the surface gate. If a sentence would
 fail (em-dash, semicolon pile-up, bare demonstrative, >40 words, rhetorical

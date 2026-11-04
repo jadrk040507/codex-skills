@@ -1,3 +1,5 @@
+<!-- Codex adaptation: role blocks and model labels below are task descriptions, not API syntax. Inherit the session model. Read paths explicitly relative to the owning skill. Translate any illustrative question schema into the actual available tool: request_user_input_async uses {questions:[{title,options:[string]}]}; otherwise ask concise chat questions. Use existing answers and authorization before asking. -->
+
 # Scaffold Mode
 
 `/revisions scaffold [editor_letter] [ref1] [ref2] ...` is a **standalone mode** for building a response document scaffold from raw referee/editor report files. It runs before any response document exists — once the user fills in replies, they run `/revisions` normally.
@@ -11,20 +13,20 @@ Use this mode at the start of a new revision round, when the user has raw refere
 - `[editor_letter]`: Path to the editor letter file (plain text or .tex). Optional — pass `none` or omit to skip.
 - `[ref1]`, `[ref2]`, ...: Paths to referee report files in order.
 
-If file paths are not provided as CLI arguments, use AskUserQuestion to collect them:
+If file paths are not provided as CLI arguments, use request_user_input_async (or a concise chat question) to collect them:
 1. Ask which file is the editor letter (if any)
 2. Ask for referee report files one by one (ref1, ref2, ...)
 
 ## Phase Protocol
 
 When the invocation argument is `scaffold`, the orchestrator MUST:
-1. Confirm input paths (from CLI args or via AskUserQuestion)
+1. Confirm input paths (from CLI args or via request_user_input_async (or a concise chat question))
 2. **IMMEDIATELY** spawn the scaffold subagent — do NOT read the report files yourself
 3. After the subagent returns, present the output path and remind the user to fill in replies
 
 ```
 Task: [revisions:scaffold] Build response document scaffold from raw reports
-model: "sonnet"
+model: "session-default"
 subagent_type: "general-purpose"
 
 Instructions:

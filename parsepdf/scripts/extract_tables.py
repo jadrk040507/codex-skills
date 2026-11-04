@@ -16,30 +16,10 @@ import sys
 from pathlib import Path
 
 
-def ensure_pdfplumber():
-    """Auto-install pdfplumber if missing."""
-    try:
-        import pdfplumber
-        return True
-    except ImportError:
-        print("pdfplumber not found. Installing...", file=sys.stderr)
-        try:
-            subprocess.check_call([
-                sys.executable, "-m", "pip", "install",
-                "--user", "--quiet", "pdfplumber>=0.10.0"
-            ])
-            print("pdfplumber installed successfully.", file=sys.stderr)
-            return True
-        except subprocess.CalledProcessError as e:
-            print(f"Failed to install pdfplumber: {e}", file=sys.stderr)
-            print("Please run: pip install pdfplumber>=0.10.0", file=sys.stderr)
-            return False
-
-
-if not ensure_pdfplumber():
-    sys.exit(1)
-
-import pdfplumber  # noqa: E402 - import after ensuring installation
+try:
+    import pdfplumber
+except ImportError:
+    sys.exit("Missing pdfplumber. Install pdfplumber>=0.10.0 in your chosen Python environment.")
 
 
 # Optimal settings for economics tables (often without visible grid lines)

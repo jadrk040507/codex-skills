@@ -4,8 +4,8 @@
 
 set -e
 
-CACHE_DIR="$(pwd)/parsepdf/cache"
-OUTPUT_DIR="$(pwd)/parsepdf/output"
+CACHE_DIR="${PARSEPDF_WORK_DIR:-$(pwd)/.research-work/parsepdf}/cache"
+OUTPUT_DIR="${PARSEPDF_WORK_DIR:-$(pwd)/.research-work/parsepdf}/output"
 
 usage() {
     echo "Usage: $0 [OPTIONS] <paper_name>"

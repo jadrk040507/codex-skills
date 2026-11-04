@@ -1,25 +1,32 @@
 ---
 name: implement-plan
-description: >-
-  Implements Claude Code plan documents from ~/.claude/plans/. Discovers the
-  most recent plan (or a user-specified path), confirms scope for optional
-  tiers, executes items in order, and runs verification. Use when the user
-  says implement plan, execute plan, /implement-plan, or wants to carry out
-  a Claude Code plan in Cursor.
-disable-model-invocation: true
+description: Use when executing a supplied implementation plan or discovering a saved
+  plan in CODEX_PLANS_DIR.
 ---
+
+## Codex runtime contract
+
+Invoke with `$implement-plan` followed by the task. Slash examples below are conversational aliases, not registered Codex commands. Existing user authorization takes precedence over extra confirmation steps in historical work packets.
+
+
+Resolve `SKILL_DIR` from this SKILL.md location. Relative prompt, reference, asset, and script paths are relative to that directory; read them explicitly with the available file tool. Resolve sibling skills from the same installation root, with `$CODEX_HOME/skills` or `~/.codex/skills` as a fallback. `@path` below means read that file, not special tool syntax.
+
+Use the current session model. Task/Agent role blocks below describe work packets, not literal API calls; use available Codex subagent tools with inherited model only when delegation is available and authorized. This runtime contract takes precedence over historical packet tool schemas and orchestrator-only role restrictions. Otherwise execute phases sequentially and disclose that self-review lacks an independent critic. Ask only for inputs missing from the current request; use the available question tool or chat. Never invoke an unavailable named tool. Existing authorization governs requested edits.
+
+Run scripts from the user's project, never from installed skill code. Keep generated state in the project's `.research-work/` or the documented override directory. Do not change installed prompts or preferences during research; record proposed improvements in project notes and update the maintained source in a separate skill-maintenance task. Preserve user facts, citations, mathematical qualifications, and explicit project instructions.
+
 
 # Implement Plan
 
-Execute a Claude Code plan document in Cursor agent mode. Plans live in
-`~/.claude/plans/*.md` and are produced by Claude Code plan mode.
+Execute a Codex plan document in Codex. Plans live in
+`~/.local/state/codex-skills/plans/*.md` as an optional convention; Codex does not automatically save plans there.
 
 ## Invocation
 
 ```
 /implement-plan                          # latest plan
-/implement-plan @~/.claude/plans/foo.md  # specific plan
-implement the latest Claude Code plan
+/implement-plan @~/.local/state/codex-skills/plans/foo.md  # specific plan
+implement the latest Codex plan
 execute plan
 ```
 
@@ -35,14 +42,14 @@ Resolve plan → Read structure → Scope gate → Execute → Verify → Report
 2. Otherwise run:
 
 ```bash
-bash ~/.cursor/skills/implement-plan/scripts/latest_plan.sh
+bash ~/.agents/skills/implement-plan/scripts/latest_plan.sh
 ```
 
 3. If the script returns nothing, stop and tell the user no plans exist in
-   `~/.claude/plans/`.
+   `~/.local/state/codex-skills/plans/`.
 4. Echo the resolved path and plan title (first `#` heading) before proceeding.
 
-Override the plans directory with `CLAUDE_PLANS_DIR` if needed.
+Override the plans directory with `CODEX_PLANS_DIR` if needed.
 
 ### Step 2 — Read and extract structure
 
@@ -64,7 +71,7 @@ Before any code changes:
 1. List detected tiers and classify each as **required**, **core**, or
    **optional** based on plan wording (`optional`, `if risk-averse`,
    `separate commit`, `if Tier B is in scope`).
-2. Use **AskQuestion** (or ask conversationally) when optional tiers exist.
+2. Use the available question tool (or ask conversationally) when optional tiers exist.
    Defaults:
    - **Implement**: all non-optional tiers and items not explicitly marked optional
    - **Ask about**: tiers/items labeled optional, conditional branches, or
@@ -113,7 +120,7 @@ End with:
 User: /implement-plan
 
 Agent:
-  → latest_plan.sh → ~/.claude/plans/can-you-audit-the-polished-stream.md
+  → latest_plan.sh → ~/.local/state/codex-skills/plans/can-you-audit-the-polished-stream.md
   → "Makefile Audit & Simplification Plan"
   → Ask: Tier A only / A+B (core) / A+B+C (full)?
   → User: A+B
@@ -125,6 +132,6 @@ Agent:
 
 ## Out of scope for this skill
 
-- Plan authoring (Claude Code plan mode handles that)
+- Plan authoring (Codex plan mode handles that)
 - Persistent state / resume (v1 — add `continue` later if needed)
 - Subagent orchestration (plans are fully specified; single agent is enough)

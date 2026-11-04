@@ -1,0 +1,4 @@
+PyYAML>=6
+reportlab>=4
+pdfplumber>=0.10
+PyMuPDF>=1.23

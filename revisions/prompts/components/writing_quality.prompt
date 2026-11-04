@@ -1,10 +1,12 @@
+<!-- Codex adaptation: role blocks and model labels below are task descriptions, not API syntax. Inherit the session model. Read paths explicitly relative to the owning skill. Translate any illustrative question schema into the actual available tool: request_user_input_async uses {questions:[{title,options:[string]}]}; otherwise ask concise chat questions. Use existing answers and authorization before asking. -->
+
 # Writing Quality Standards for Manuscript Edits
 
 **Purpose:** Concrete rules for writing prose that reads as human-authored academic economics. Derived from McCloskey, Cochrane, and Chaubey principles. Referenced by both fixer and critic.
 
 **Author voice (guidance, not enforced rules):**
 
-@~/.claude/skills/writing_standards/voice_spec.md
+@../writing-standards/voice_spec.md
 
 Match this diagnostic stance when editing: verdict-first paragraphs, the claim sentence split from the mechanism, a committed sign with only the magnitude hedged, and the prior view used as a foil. An edit that buries the verdict or hedges the direction drifts out of voice — fix it. This guides judgment; it adds no enforced rule IDs.
 
