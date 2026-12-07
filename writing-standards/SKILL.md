@@ -39,7 +39,7 @@ rule IDs.
 | File | Purpose | Used by |
 |------|---------|---------|
 | `economics_writing.md` | 14 prose principles + 9 LLM-vs-Human contrasts | copyedit (quality task), revisions (fixer, critic) |
-| `ai_detection_rules.md` | Concrete anti-patterns: meta-commentary, transitions, hedging, template structures | copyedit (ai_detection task), revisions (fixer) |
+| `ai_detection_rules.md` | Prose patterns, source support, and false positives | copyedit (ai_detection task), revisions (fixer, critic), write-loop (critic) |
 | `vocabulary_ban_list.md` | Banned AI vocabulary + verbose economics phrases + forbidden constructions | copyedit (ai_detection, word_choice tasks), revisions (fixer, critic) |
 | `voice_spec.md` | Author voice & diagnostic stance: 18 rules + use/avoid vocabulary + annotated examples | copyedit (quality task), revisions (fixer, critic), write-loop (actor, critic) |
 

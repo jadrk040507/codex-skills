@@ -46,6 +46,8 @@ these heavily when the persona is "diagnostic voice" or the goal names voice.
 
 1. Read the draft at `TEXT_PATH`. Read the full standards file. Read the goal.
 2. In the voice of the persona, work the draft sentence by sentence.
+   Use the shared `writing-standards/ai_detection_rules.md` sections on vague
+   connections and false positives to assess source support and prose patterns.
 3. For each issue you flag, emit:
    - **Severity:** Critical / High / Medium / Low (Section IV tiers).
    - **Location:** paragraph N, sentence M (or a short quoted span).

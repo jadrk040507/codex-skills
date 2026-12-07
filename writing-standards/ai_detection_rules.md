@@ -2,12 +2,11 @@
 
 # AI Detection Rules
 
-Canonical list of AI-tell patterns to detect and avoid in economics writing. Synthesized from the copyedit skill's `ai_detection.prompt` and the revisions skill's `writing_quality.prompt` (Rule 1).
+Shared guidance for reviewing prose patterns associated with model output in economics writing. It draws on the copyedit skill's `ai_detection.prompt` and the revisions skill's `writing_quality.prompt` (Rule 1).
 
 Use this file when:
-- Reviewing text for AI-generated patterns (copyedit `ai_detection` task)
+- Reviewing a manuscript for these patterns (copyedit `ai_detection` task and write-loop critic)
 - Writing or editing manuscript prose (revisions fixer/critic)
-- Assessing whether a passage reads as human-authored
 
 ---
 
@@ -31,6 +30,7 @@ Use this file when:
   - Participial Tack-Ons
   - Copula Avoidance
   - Vague Attribution
+  - Vague Connections and Unsupported Significance
   - Over-Explanation
 - Part C: Rhetorical and Argument Tells
   - Results-First Openings
@@ -48,7 +48,6 @@ Use this file when:
 ## Part A: Punctuation and Structural Tells
 
 ### Punctuation
-- **Em-dash overuse**: multiple `---` per paragraph. Use rarely — one per several paragraphs at most.
 - **Excessive parentheticals**: long inline parentheticals (>10 words) that should be footnotes.
 - **Artificial colons for drama**: colons used for effect rather than to introduce specifics.
 
@@ -160,13 +159,14 @@ ranks *and* asserts, and is fine. "I take these in order of severity" only ranks
 
 ### Self-Reference and Credit-Awarding Filler (HIGH PRIORITY)
 
-A document is the argument, not a report on how the argument was produced. Writing about one's own
-diligence, or inserting concessive beats for balance, is among the most reliable machine
-fingerprints — human authors almost never do either.
+A manuscript should spend its space on the argument. Flag routine assurances of diligence and
+concessions that add no information. In edit summaries and referee responses, describe the
+specific change or verification a reader needs. For example, "I checked the entry against the
+registry and corrected the start date" gives the reader an action and its result.
 
-**Claims of one's own verification or effort.** Never write these. The reader assumes the author
-checked their claims; saying it aloud invites the opposite inference. The page cite and the
-arithmetic *are* the verification.
+**Generic assurances of verification or effort.** Give the reader the source location or the
+calculation that supports the claim. Editors also use routine assurances, so the wording alone
+has little value for judging authorship.
 
 - "I have verified this against the manuscript."
 - "each verified against the source"
@@ -301,6 +301,12 @@ Claims sourced to an unnamed authority. In economics this is sharper than a styl
 - **Human pattern:** Cite, or drop the claim. "Pass-through is incomplete in most retail settings (Nakamura and Zerom 2010)." If the literature genuinely disagrees, say who disagrees with whom.
 - **Watch for:** experts argue, observers note, it is widely believed, some critics, a growing literature, several studies, prior work suggests — any of these standing where a citation belongs.
 
+### Vague Connections and Unsupported Significance
+
+- For claims that a result "speaks to" a literature or a policy "shaped the debate," identify the precise connection. Name the question, what the result adds, or who drew on the policy and how. Cut a broad claim when the manuscript offers no support for it.
+- Check what a named source establishes. An official registry can establish a program's recorded start date. A claim about the program's influence on subsequent reforms requires evidence of that influence. State the supported fact directly and cite the registry where it helps the reader verify the fact.
+- A stock disclaimer about what a source can establish can sit next to an unsupported claim of importance. Check the two claims separately. Preserve a limitation that affects interpretation and flag an unsupported inference for the author. See [the shared guidance on limitations](economics_writing.md#part-iv-limitations-handling).
+
 ### Over-Explanation
 - Explaining Econ 101 to field experts (what fixed effects do, what IV means, definitions of common terms)
 - Explaining the obvious
@@ -344,32 +350,33 @@ These patterns reflect how LLM prose structures arguments differently from human
 
 ## Part D: When Not to Flag
 
-Everything above describes prose that is *probably* machine-written. None of it proves anything on its own. A careful economist writing at 2am hits half these patterns without an LLM in the room, and a detector that flags every instance teaches the author to ignore it.
+These patterns identify passages worth reviewing for clarity and support. Base judgments about authorship on evidence of how the text was produced. Treat pattern frequency as dependent on the model, genre, and period. Keep unverified claims about a model's favorite words or sentence lengths out of review criteria.
 
-**Tells are evidence in clusters, not in isolation.** One em-dash means nothing. One `however`. One colon. Em-dashes *plus* rule-of-three padding *plus* "underscoring the importance of" *plus* a results-first opening, in the same three paragraphs, is a confession. Weight a flag by what surrounds it: the same colon is Low in a paragraph that is otherwise clean and High in a paragraph already carrying two other tells. When a passage has exactly one tell and nothing else, prefer silence.
+**Report the effect on the prose.** A cluster can justify a closer read. Describe the specific problem, such as unsupported significance, a missing comparator, or framing that delays the result. Assign severity based on the effect on the argument and the task's editorial rules. An isolated phrase without an editorial problem can be left alone.
 
 **Do not flag these on their own:**
 
 - **Polish.** Clean grammar and consistent style mean the author has been edited, or is good. Neither is a tell.
 - **Formal vocabulary.** LLMs overuse *specific* fancy words (Part B, and `vocabulary_ban_list.md`), not all fancy words. Leave *ostensibly*, *constituent*, *a fortiori* where the author meant them.
 - **Isolated transitions.** A single *however* or *consequently* is ordinary English. The tell is the pile-up, and specifically the sentence-initial *Moreover/Furthermore/Notably* that could be deleted with no loss.
-- **Em-dashes alone.** Plenty of economists use them heavily. Evidence only alongside a formulaic rhythm.
+- **Em-dash frequency.** Wikipedia now treats heavy use as a historical pattern. When dashes interrupt a sentence's flow, address the interruption as a readability issue.
+- **Routine edit-summary language.** Human editors also mention sourcing, consistency, and compliance with guidelines. Assess whether a summary identifies the actual change when readers need that detail.
 - **One short emphatic sentence.** Writers land points this way. Flag staccato only when several fragments run together to manufacture drama.
 - **Terms of art.** Covered under Compound Noun Stacking, and it generalizes: when unsure whether a phrase is a field convention or invented compression, flag it as uncertain — do not rewrite it.
 - **Secondhand text.** Never rewrite a watched phrase inside a quotation, a title, a referee's own words, or an example where the phrase is being *discussed* rather than *used*.
 - **Dry prose.** AI writing has specific tells. Dryness without them is just dry writing, and is not this file's problem.
 
-**Signs of a human author — lean toward leaving the passage alone:**
+**Features worth preserving:**
 
-- Specific, hard-to-fabricate detail: an odd institutional fact, a footnote about a data quirk, the exact reason three counties were dropped. LLMs round specifics off; humans hoard them.
-- Unresolved tension. "The IV is defensible but I am not fully comfortable with the exclusion restriction." Machines default to clean takes.
+- Specific detail, such as an odd institutional fact, a footnote about a data quirk, or the exact reason three counties were dropped.
+- A live uncertainty about the result, such as a specific reason to question the exclusion restriction.
 - Genuine self-interruption — a parenthetical that argues with the sentence it sits inside.
 - Deliberate rhythm variation: a four-word sentence after a forty-word one.
 - A choice the author can defend. If there is a reason the word is *that* word, it stays.
 
-**Scope.** This section governs judgments about *the author's* text — what a detection task flags in a manuscript. It does **not** relax copyedit's surface fix rules (`R-EMDASH`, `R-COLON`, and the rest of `writing_quality_standards.md` § III), which bind agent-emitted text in the apply, proposal, and rationale contexts. Codex writing a colon into a rewrite is still a hard block. A human economist having written one is a data point.
+**Scope.** Use this section when reviewing the author's text. Apply copyedit's surface rules to new or changed prose as specified in `writing_quality_standards.md` § III.
 
-Where a detection task says to scan "exhaustively," read it as *scan* exhaustively and *report* by cluster weight. A flag the author dismisses costs more than a tell that slips through, because it trains dismissal of the next flag.
+Where a detection task says to scan exhaustively, read the entire passage and report actionable problems under the task's severity rules.
 
 ---
 
@@ -379,4 +386,4 @@ For the unified self-check, see `economics_writing.md` § Quick Self-Check.
 
 ---
 
-*Sources: copyedit `prompts/tasks/ai_detection.prompt`; revisions `prompts/components/writing_quality.prompt` Rule 1. Participial Tack-Ons, Copula Avoidance, Vague Attribution, and Part D adapted for economics from [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) (WikiProject AI Cleanup), via the [humanizer](https://github.com/blader/humanizer) skill.*
+*Sources include copyedit `prompts/tasks/ai_detection.prompt` and revisions `prompts/components/writing_quality.prompt` Rule 1. Examples and cautions from [WikiProject AI Cleanup's December 6, 2026 revision](https://en.wikipedia.org/wiki/Special:PermanentLink/1389877657) are adapted here for economics writing. Earlier adaptations drew on the [humanizer](https://github.com/blader/humanizer) skill.*

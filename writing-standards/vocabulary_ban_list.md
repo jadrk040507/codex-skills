@@ -8,7 +8,7 @@ Banned and discouraged words and phrases for economics writing. Synthesized from
 
 ## Banned Words (AI Vocabulary)
 
-These words are AI fingerprints. Never use them in academic economics prose.
+Use this list as an editing standard for academic economics prose. Apply the context listed for each word. See [flagging guidance](ai_detection_rules.md#part-d-when-not-to-flag) when reviewing an author's draft.
 
 | Word | Reason |
 |------|--------|

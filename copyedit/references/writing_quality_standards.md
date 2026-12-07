@@ -256,6 +256,8 @@ Each rule below has a stable ID (`R-*`), a `Priority` tag (`high` rules also app
 
 **Test:** For each claim, what is the strongest verb the identification strategy supports? "Shows" requires a credible causal design. "Suggests" fits suggestive evidence. "Is consistent with" fits descriptive patterns. If the verb overshoots the method, downgrade it.
 
+For cited claims, check what the source establishes and whether it supports the connection, influence, or significance asserted in the sentence. See [examples in the shared guide](../../writing-standards/ai_detection_rules.md#vague-connections-and-unsupported-significance).
+
 **Bad:** "shows the opposite" (when evidence only complicates the prior logic)
 **Good:** "complicates this logic" — matches the descriptive nature of the evidence
 
@@ -328,9 +330,8 @@ Three tells that survive a word-level ban, because the writer can swap the banne
 
 **Before flagging any tell in the author's text, read `writing-standards/ai_detection_rules.md` § Part D.**
 
-Tells are evidence in clusters, not in isolation. One em-dash, one *however*, one colon means nothing; the same colon is Low in an otherwise clean paragraph and High in one already carrying two other tells. Polish, formal vocabulary, isolated transitions, dry prose, and terms of art are **not** tells on their own. Never rewrite a watched phrase inside a quotation, title, or example where the phrase is discussed rather than used.
+Describe the editorial problem and apply the task's severity rules. Preserve quotations, titles, and examples that discuss a watched phrase. Apply § III surface rules to agent-emitted prose in the specified contexts.
 
-This governs what the detection tasks *flag in the manuscript*. It does not relax § III surface fix rules, which bind agent-emitted text.
 
 ---
 
@@ -471,7 +472,7 @@ A sentence that names a difficulty, insight, or tension without stating the unde
 
 ---
 
-### R-SELF-CRED: No claims of one's own verification or effort
+### R-SELF-CRED: Remove generic assurances of verification or effort
 
 **Priority:** high | **Enforcement:** block | **Context:** apply, proposal
 
@@ -480,6 +481,8 @@ Delete any sentence in which the author reports on their own diligence rather th
 **Remedy:** delete the sentence and, if the underlying check produced something citable, cite it instead (page number, table, recomputed figure).
 
 **Exclusion:** genuine methods description of a *replicable procedure* ("We hand-checked all 412 filings against the SEC EDGAR record") is not self-credit — it tells the reader what was done to the data, and it belongs in the data section.
+
+In a change summary or referee response, state the specific edit or check when it answers a reader's question.
 
 ---
 
@@ -700,7 +703,6 @@ Sort order: Critical first, then High, Medium, Low. Within each tier, preserve d
 ### Part A: Punctuation & Structure Tells
 
 **Punctuation:**
-- Em-dash overuse: multiple `---` per paragraph (use rarely). See R-EMDASH.
 - Excessive parentheticals
 - **Colon constructions** — using a colon in body prose to set up a punchline (`CLAUSE: CLAUSE`) or dump an enumerated list (`CLAUSE: A, B, C`, including 2-item lists). The single most persistent AI tell. Examples: "The result is clear: fees fall." / "The mechanism has three parts: firms enter, prices fall, and entry stops." / "The insight is twofold: fees rise and welfare falls." → restructure as direct sentences. Assign **High** severity for any single occurrence in body prose; **Critical** if 2+ occurrences in the same passage or chained with other colon constructions. See R-COLON for the gate-enforced rule.
 - Semicolon overuse — see R-SEMICOLON. Flag any paragraph with 2+ semicolons, or any sentence with a semicolon that would read better as two sentences. Assign **Medium** severity (High if pervasive across the document).

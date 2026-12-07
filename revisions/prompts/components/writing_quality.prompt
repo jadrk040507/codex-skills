@@ -47,6 +47,8 @@ Your edits will be scrutinized for AI tells. Avoid ALL of the following:
 ### AI Vocabulary (ban list)
 Never use: align, crucial, delve, elaborate, emphasize, enhance, enduring, foster, garner, highlight, intricate, interplay, pivotal, showcase, tapestry, underscore, leverage, robust, nuanced, multifaceted, comprehensive, facilitate, explicit (when used as intensifier)
 
+Use vocabulary and rhythm as editorial criteria. Read Part D of `writing-standards/ai_detection_rules.md` when reviewing the author's prose.
+
 ### Hedging
 - One hedge per claim maximum. Never stack hedges ("roughly appears to suggest").
 - If identification is credible, say "we find" not "our results suggest that."
@@ -105,7 +107,7 @@ Never use: align, crucial, delve, elaborate, emphasize, enhance, enduring, foste
 - Use "I" or "we" — take responsibility for claims.
 
 ### Vary Sentence Length
-- Mix short and long. If every sentence is 20-25 words, it reads as AI.
+- Mix short and long when a repeated cadence makes the argument harder to follow.
 - After a complex sentence, follow with a short one.
 
 ---
@@ -125,6 +127,10 @@ Never use: align, crucial, delve, elaborate, emphasize, enhance, enduring, foste
 ### Every Number Must Argue
 - Numbers in prose must answer "so what?" If a number doesn't advance the argument, it belongs in a table.
 - After any numerical comparison, add a "because" or "since" — trace the causal mechanism.
+
+### Match Claims to Sources
+
+Read "Vague Connections and Unsupported Significance" in `writing-standards/ai_detection_rules.md`. Verify what each citation supports before claiming a result bears on a debate or influenced a reform. Preserve limitations that affect interpretation. In a referee response, describe the specific change or check that addresses the comment.
 
 ### Word Precision: Match the Model's Objects
 - Choose words that reflect the model's actual objects. If the model is about card usage (not ownership), write "use" not "carry." If the model has "merchants" not "firms," use "merchants."

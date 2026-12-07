@@ -55,6 +55,8 @@ These 8 dimensions govern paragraph-level writing quality. Assess each paragraph
 **Bad:** "First, we estimate demand parameters. Then, we recover supply parameters." (when estimation is joint SMM)
 **Good:** "All parameters are estimated jointly by simulated method of moments."
 
+**State what the evidence establishes.** A citation should help the reader verify the specific fact or inference attached to it. When relating a result to a research question, policy debate, or subsequent reform, state the connection and support it. See [examples of vague connections and unsupported significance](ai_detection_rules.md#vague-connections-and-unsupported-significance).
+
 ---
 
 ### Priority 2: Mechanism Clarity
@@ -275,6 +277,7 @@ Unified self-check covering writing quality and AI-tell detection. Apply to ever
 
 **Argument and evidence**
 - [ ] Does every number answer "so what?"
+- [ ] Does each source support the specific claim attached to it?
 - [ ] Is the causal mechanism explicit, not just the outcome reported?
 - [ ] Are minor caveats in footnotes rather than inline?
 
